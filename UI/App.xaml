@@ -4,6 +4,7 @@
              xmlns:local="clr-namespace:UI"
              xmlns:views="clr-namespace:UI.Views"
              xmlns:vm="clr-namespace:UI.ViewModels"
+             xmlns:conv="clr-namespace:UI.Converters"
              StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
@@ -16,8 +17,49 @@
                     <DataTemplate DataType="{x:Type vm:ProductParametersViewModel}">
                         <views:ProductParametersView/>
                     </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:RecipeParametersViewModel}">
+                        <views:RecipeParametersView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:LaserViewModel}">
+                        <views:LaserView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:PowerMeasurementViewModel}">
+                        <views:PowerMeasurementView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:CalibrationViewModel}">
+                        <views:CalibrationView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:ThicknessMeasurementViewModel}">
+                        <views:ThicknessMeasurementView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:HoleInspectionViewModel}">
+                        <views:HoleInspectionView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:AutomationViewModel}">
+                        <views:AutomationView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:LogManagerViewModel}">
+                        <views:LogManagerView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:IOManagerViewModel}">
+                        <views:IOManagerView/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:SystemSettingsViewModel}">
+                        <views:SystemSettingsView/>
+                    </DataTemplate>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
+            <conv:PageTypeToTextConverter x:Key="PageTypeToTextConverter"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

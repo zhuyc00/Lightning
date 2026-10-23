@@ -19,12 +19,12 @@ namespace UI.Views
     /// <summary>
     /// LogView.xaml 的交互逻辑
     /// </summary>
-    public partial class LogView : UserControl
+    public partial class LogManagerView : UserControl
     {
-        public LogView()
+        public LogManagerView()
         {
             InitializeComponent();
-            this.DataContext = new LogViewModel();
+            this.DataContext = new LogManagerViewModel();
         }
     }
 }

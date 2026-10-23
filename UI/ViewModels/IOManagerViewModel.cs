@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace UI.ViewModels
 {
-    public class IOManagerViewModel
+    public class IOManagerViewModel: ViewModelBase
     {
     }
 }

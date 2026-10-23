@@ -146,7 +146,7 @@
 
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Button Content="{Binding}" Style="{DynamicResource RoundedButtonStyle}" FontFamily="KaiTi" FontSize="15.75pt" Command="{Binding DataContext.SwitchPageCommand,RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}"/>
+                            <Button Content="{Binding Converter={StaticResource PageTypeToTextConverter}}" Style="{DynamicResource RoundedButtonStyle}" FontFamily="KaiTi" FontSize="15.75pt" Command="{Binding DataContext.SwitchPageCommand,RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}"/>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>

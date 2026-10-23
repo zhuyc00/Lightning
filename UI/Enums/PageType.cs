@@ -9,6 +9,16 @@ namespace UI.Enums
     public enum PageType
     {
         Home,
-        Parameters
+        ProductParameters,
+        RecipeParameters,
+        Laser,
+        PowerMeasurement,
+        Calibration,
+        ThicknessMeasurement,
+        HoleInspection,
+        Automation,
+        LogManager,
+        IOManager,
+        SystemSettings
     }
 }
