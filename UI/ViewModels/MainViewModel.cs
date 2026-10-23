@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -8,10 +9,28 @@ using System.Threading.Tasks;
 
 namespace UI.ViewModels
 {
-    partial class MainViewModel:ObservableObject
+    partial class MainViewModel:ViewModelBase
     {
         [ObservableProperty]
         public ObservableCollection<string> pageSwitcherList;
+
+        [ObservableProperty]
+        public ViewModelBase currentViewModel;
+
+        [RelayCommand]
+        private void SwitchPage(string pageName)
+        {
+            if(pageName == "主界面")
+            {
+                CurrentViewModel = new HomeViewModel();
+            }
+            else if(pageName == "产品参数")
+            {
+                CurrentViewModel = new ProductParametersViewModel();
+            }
+        }
+
+
         public MainViewModel()
         {
             PageSwitcherList = new ObservableCollection<string>()
@@ -26,9 +45,11 @@ namespace UI.ViewModels
                 "检孔",
                 "自动化",
                 "Log",
-                "Io",
+                "IO",
                 "设置"
             };
+
+            currentViewModel = new HomeViewModel();
         }
     }
 }
