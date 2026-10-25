@@ -6,6 +6,32 @@
              xmlns:local="clr-namespace:UI.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <!-- 自定义 RadioButton 样式 -->
+        <Style x:Key="LargeRadioButton"
+               TargetType="RadioButton">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- 圆圈部分 -->
+                            <Ellipse Width="20"
+                                     Height="20"
+                                     Stroke="Black"
+                                     StrokeThickness="2">
+                                <Ellipse.Fill>
+                                    <SolidColorBrush Color="White" />
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <!-- 文本部分 -->
+                            <ContentPresenter Margin="5,0,0,0"
+                                              VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
@@ -16,17 +42,45 @@
         
         <!--第1行-->
         <Grid Grid.Row="0">
-            
+            <RadioButton Content="左平台"
+                         FontSize="14.25pt"
+                         FontFamily="KaiTi"
+                         VerticalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         HorizontalAlignment="Left"/>
+            <RadioButton Content="右平台"
+                         FontSize="14.25pt"
+                         FontFamily="KaiTi"
+                         VerticalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         HorizontalAlignment="Center"/>
+            <RadioButton Content="双平台"
+                         FontSize="14.25pt"
+                         FontFamily="KaiTi"
+                         VerticalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         HorizontalAlignment="Right"/>
         </Grid>
         
         <!--第2行-->
         <Grid Grid.Row="1">
-            
+            <Button Content="开始" HorizontalAlignment="Left"/>
+            <Button Content="暂停" HorizontalAlignment="Center"/>
+            <Button Content="中断" HorizontalAlignment="Right"/>
         </Grid>
 
         <!--第3行-->
         <Grid Grid.Row="2">
-
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="加工进度: " 
+                           FontSize="14.25pt"
+                           FontFamily="KaiTi"/>
+                <ProgressBar Width="180"/>
+                <TextBlock Text="%"
+                           Margin="8,0,0,0"
+                           FontSize="14.25pt"
+                           FontFamily="KaiTi" />
+            </StackPanel>
         </Grid>
 
         <!--第4行-->
