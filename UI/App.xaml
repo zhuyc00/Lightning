@@ -57,6 +57,10 @@
                     <DataTemplate DataType="{x:Type vm:SystemSettingsViewModel}">
                         <views:SystemSettingsView/>
                     </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:OperationPanelViewModel}">
+                        <views:OperationPanelView />
+                    </DataTemplate>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
             <conv:PageTypeToTextConverter x:Key="PageTypeToTextConverter"/>
