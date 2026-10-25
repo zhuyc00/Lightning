@@ -7,6 +7,71 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1.5*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        
+        <!--第1行-->
+        <Grid Grid.Row="0">
             
+        </Grid>
+        
+        <!--第2行-->
+        <Grid Grid.Row="1">
+            
+        </Grid>
+
+        <!--第3行-->
+        <Grid Grid.Row="2">
+
+        </Grid>
+
+        <!--第4行-->
+        <Grid Grid.Row="3">
+            <!--<ListBox HorizontalContentAlignment="Stretch"
+                     VerticalContentAlignment="Stretch"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     BorderThickness="0"
+                     FontFamily="KaiTi"
+                     FontSize="15.75pt">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+
+                <Button Content="待机中" IsEnabled="False"/>
+                <Button Content="运行中" IsEnabled="False"/>
+                <Button Content="暂停中" IsEnabled="False"/>
+                <Button Content="报警中" IsEnabled="False"/>
+            </ListBox>-->
+
+            <UniformGrid Rows="1"
+                         >
+                <Button Content="待机中"
+                        IsEnabled="False"
+                        FontFamily="KaiTi"
+                        FontSize="15.75pt"
+                        Background="#d7e4f2"/>
+                <Button Content="运行中"
+                        IsEnabled="False"
+                        FontFamily="KaiTi"
+                        FontSize="15.75pt"
+                        Background="#d7e4f2"/>
+                <Button Content="暂停中"
+                        IsEnabled="False"
+                        FontFamily="KaiTi"
+                        FontSize="15.75pt"
+                        Background="#d7e4f2"/>
+                <Button Content="报警中"
+                        IsEnabled="False"
+                        FontFamily="KaiTi"
+                        FontSize="15.75pt"
+                        Background="#d7e4f2"/>
+            </UniformGrid>
+        </Grid>
     </Grid>
 </UserControl>
