@@ -5,6 +5,7 @@
              xmlns:views="clr-namespace:UI.Views"
              xmlns:vm="clr-namespace:UI.ViewModels"
              xmlns:conv="clr-namespace:UI.Converters"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
@@ -13,7 +14,7 @@
                     <DataTemplate DataType="{x:Type vm:HomeViewModel}">
                         <views:HomeView/>
                     </DataTemplate>
-                    
+
                     <DataTemplate DataType="{x:Type vm:ProductParametersViewModel}">
                         <views:ProductParametersView/>
                     </DataTemplate>
