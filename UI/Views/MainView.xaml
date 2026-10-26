@@ -74,13 +74,13 @@
             <ColumnDefinition Width="1.5*"/>
         </Grid.ColumnDefinitions>
         <!--第1行第1列-->
-        <Grid Grid.Row="0" Grid.Column="0" Margin="1,0,1,0">
+        <Grid Grid.Row="0" Grid.Column="0" Margin="2,2,2,2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="1*"/>
                 <RowDefinition Height="2.5*"/>
             </Grid.RowDefinitions>
             <!--第一行-->
-            <Grid Grid.Row="0" Grid.Column="0" Margin="0,0,0,1">
+            <Grid Grid.Row="0" Grid.Column="0" Margin="0,0,0,2">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="1*"/>
                     <ColumnDefinition Width="2.3*"/>
@@ -102,7 +102,7 @@
                 </Grid>
             </Grid>
             <!--第二行-->
-            <Grid Grid.Row="1" Grid.Column="0" Margin="0,1,0,0">
+            <Grid Grid.Row="1" Grid.Column="0" Margin="0,2,0,0">
                 <Border BorderThickness="1"
                         CornerRadius="3"
                         BorderBrush="#707070">
@@ -111,33 +111,33 @@
             </Grid>
         </Grid>
         <!--第1行第2列-->
-        <Grid Grid.Row="0" Grid.Column="1" Margin="1,0,1,0">
+        <Grid Grid.Row="0" Grid.Column="1" Margin="2,2,2,2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="2.2*"/>
                 <RowDefinition Height="1.5*"/>
                 <RowDefinition Height="1*"/>
             </Grid.RowDefinitions>
             <!--第1行-->
-            <Grid Grid.Row="0" Grid.Column="0" Margin="0,0,0,1">
+            <Grid Grid.Row="0" Grid.Column="0" Margin="0,0,0,2">
                 <Border BorderThickness="1" CornerRadius="3" BorderBrush="#707070">
                     <local:VisionView Margin="1"/>
                 </Border>
             </Grid>
             <!--第2行-->
-            <Grid Grid.Row="1" Grid.Column="0" Margin="0,1,0,1">
+            <Grid Grid.Row="1" Grid.Column="0" Margin="0,2,0,2">
                 <Border BorderThickness="1" CornerRadius="3" BorderBrush="#707070">
                     <local:AxisControlView Margin="1"/>
                 </Border>
             </Grid>
             <!--第3行-->
-            <Grid Grid.Row="2" Grid.Column="0" Margin="0,1,0,0">
+            <Grid Grid.Row="2" Grid.Column="0" Margin="0,2,0,0">
                 <Border BorderThickness="1" CornerRadius="3" BorderBrush="#707070">
                     <local:LogConsoleView Margin="1"/>
                 </Border>
             </Grid>
         </Grid>
         <!--第2行-->
-        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="1,2,1,1">
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="2,2,2,2">
             <Border BorderThickness="1" CornerRadius="3" BorderBrush="#F3F3F3">
                 <ListBox ItemsSource="{Binding PageSwitcherList}"
                          HorizontalContentAlignment="Stretch"
