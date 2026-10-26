@@ -16,19 +16,29 @@
         
         <!--第1行-->
         <Grid Grid.Row="0">
-            <RadioButton Content="左平台"
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="0.5*"/>
+            </Grid.ColumnDefinitions>
+            <RadioButton Grid.Column="1"
+                         Content="左平台"
                          FontSize="14.25pt"
                          FontFamily="KaiTi"
                          VerticalAlignment="Center"
                          VerticalContentAlignment="Center"
                          HorizontalAlignment="Left"/>
-            <RadioButton Content="右平台"
+            <RadioButton Grid.Column="2"
+                         Content="右平台"
                          FontSize="14.25pt"
                          FontFamily="KaiTi"
                          VerticalAlignment="Center"
                          VerticalContentAlignment="Center"
                          HorizontalAlignment="Center"/>
-            <RadioButton Content="双平台"
+            <RadioButton Grid.Column="3"
+                         Content="双平台"
                          FontSize="14.25pt"
                          FontFamily="KaiTi"
                          VerticalAlignment="Center"
@@ -51,7 +61,7 @@
                            FontFamily="KaiTi"
                            VerticalAlignment="Center"
                            />
-                <ProgressBar Width="180" Height="35" />
+                <ProgressBar Width="200" Height="35" />
                 <TextBlock Text="%"
                            Margin="8,0,0,0"
                            FontSize="14.25pt"
