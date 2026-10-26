@@ -62,6 +62,10 @@
                     <DataTemplate DataType="{x:Type vm:OperationPanelViewModel}">
                         <views:OperationPanelView />
                     </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:MachineStatusViewModel}">
+                        <views:MachineStatusView />
+                    </DataTemplate>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
             <conv:PageTypeToTextConverter x:Key="PageTypeToTextConverter"/>
