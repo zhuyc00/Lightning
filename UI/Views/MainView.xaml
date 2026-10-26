@@ -131,8 +131,8 @@
             </Grid>
             <!--第3行-->
             <Grid Grid.Row="2" Grid.Column="0" Margin="0,1,0,0">
-                <Border BorderThickness="1" CornerRadius="3" BorderBrush="#F3F3F3">
-                    <Button Style="{DynamicResource RoundedButtonStyle}" Content="日志" Margin="1"/>
+                <Border BorderThickness="1" CornerRadius="3" BorderBrush="#707070">
+                    <local:LogConsoleView Margin="1"/>
                 </Border>
             </Grid>
         </Grid>
