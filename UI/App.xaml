@@ -66,6 +66,10 @@
                     <DataTemplate DataType="{x:Type vm:MachineStatusViewModel}">
                         <views:MachineStatusView />
                     </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:LogConsoleViewModel}">
+                        <views:LogConsoleView />
+                    </DataTemplate>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
             <conv:PageTypeToTextConverter x:Key="PageTypeToTextConverter"/>
