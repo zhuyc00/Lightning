@@ -119,8 +119,8 @@
             </Grid.RowDefinitions>
             <!--第1行-->
             <Grid Grid.Row="0" Grid.Column="0" Margin="0,0,0,1">
-                <Border BorderThickness="1" CornerRadius="3" BorderBrush="#F3F3F3">
-                    <Button Content="视觉窗口" Margin="1"/>
+                <Border BorderThickness="1" CornerRadius="3" BorderBrush="#707070">
+                    <local:VisionView Margin="1"/>
                 </Border>
             </Grid>
             <!--第2行-->

@@ -74,6 +74,10 @@
                     <DataTemplate DataType="{x:Type vm:AxisControlViewModel}">
                         <views:AxisControlView/>
                     </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:VisionViewModel}">
+                        <views:VisionView/>
+                    </DataTemplate>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
             <conv:PageTypeToTextConverter x:Key="PageTypeToTextConverter"/>
