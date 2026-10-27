@@ -70,7 +70,6 @@
             <RowDefinition Height="1*"/>
             <RowDefinition Height="1*"/>
             <RowDefinition Height="1*"/>
-            <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="3*"/>
@@ -93,8 +92,8 @@
         <!--第1行2列-->
         <Grid Grid.Row="0" Grid.Column="1">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <Label Content="左平台涨缩X: " Background="#d7e4f2" FontSize="14.25pt" FontFamily="KaiTi"/>
-                <TextBox Width="90"  Height="30" IsHitTestVisible="False" Text="999.9999" VerticalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi" Margin="5,0,0,0"/>
+                <Label Content="左平台涨缩X: " FontSize="14.25pt" FontFamily="KaiTi"/>
+                <TextBox Width="90"  Height="30" IsEnabled="False" Text="999.9999" VerticalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi" Margin="5,0,0,0"/>
             </StackPanel>
         </Grid>
         
@@ -111,15 +110,15 @@
         <!--第2行第2列-->
         <Grid Grid.Row="1" Grid.Column="1">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <Label Content="左平台涨缩Y: " Background="#d7e4f2" FontSize="14.25pt" FontFamily="KaiTi"/>
-                <TextBox Width="90"  Height="30" IsHitTestVisible="False" Text="999.9999" VerticalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi" Margin="5,0,0,0"/>
+                <Label Content="左平台涨缩Y: " FontSize="14.25pt" FontFamily="KaiTi"/>
+                <TextBox Width="90"  Height="30" IsEnabled="False" Text="999.9999" VerticalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi" Margin="5,0,0,0"/>
             </StackPanel>
         </Grid>
         
         <!--第3行1列-->
         <Grid Grid.Row="2" Grid.Column="0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <Label Content="功率周期: " Background="#d7e4f2" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <Label Content="功率周期: " FontSize="14.25pt" FontFamily="KaiTi"/>
                 <ProgressBar Width="400" Height="35" Margin="20,0,0,0"/>
                 <CheckBox Content="启用自动测量" Margin="25,0,0,0" FontSize="14.25pt" FontFamily="KaiTi" VerticalContentAlignment="Center"/>
             </StackPanel>
@@ -129,8 +128,8 @@
         <Grid Grid.Row="2" Grid.Column="1">
             <Grid Grid.Row="1" Grid.Column="1">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <Label Content="右平台涨缩X: " Background="#d7e4f2" FontSize="14.25pt" FontFamily="KaiTi"/>
-                    <TextBox Width="90"  Height="30" IsHitTestVisible="False" Text="999.9999" VerticalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi" Margin="5,0,0,0"/>
+                    <Label Content="右平台涨缩X: " FontSize="14.25pt" FontFamily="KaiTi"/>
+                    <TextBox Width="90"  Height="30" IsEnabled="False" Text="999.9999" VerticalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi" Margin="5,0,0,0"/>
                 </StackPanel>
             </Grid>
         </Grid>
@@ -138,7 +137,7 @@
         <!--第4行1列-->
         <Grid Grid.Row="3" Grid.Column="0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <Label Content="校正周期: " Background="#d7e4f2" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <Label Content="校正周期: " FontSize="14.25pt" FontFamily="KaiTi"/>
                 <ProgressBar Width="400" Height="35" Margin="20,0,0,0"/>
                 <CheckBox Content="启用自动校正" Margin="25,0,0,0" FontSize="14.25pt" FontFamily="KaiTi" VerticalContentAlignment="Center"/>
             </StackPanel>
@@ -147,11 +146,26 @@
         <!--第4行2列-->
         <Grid Grid.Row="3" Grid.Column="1">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <Label Content="右平台涨缩Y: " Background="#d7e4f2" FontSize="14.25pt" FontFamily="KaiTi"/>
-                <TextBox Width="90"  Height="30" IsHitTestVisible="False" Text="999.9999" VerticalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi" Margin="5,0,0,0"/>
+                <Label Content="右平台涨缩Y: " FontSize="14.25pt" FontFamily="KaiTi"/>
+                <TextBox Width="90"  Height="30" IsEnabled="False" Text="999.9999" VerticalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi" Margin="5,0,0,0"/>
             </StackPanel>
         </Grid>
         
-        
+        <!--第5行-->
+        <Grid Grid.Row="4" Grid.ColumnSpan="2">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Label Content="温度:" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <TextBox Width="100" Height="30" IsEnabled="False" Text="0.00" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <Label Content="湿度:" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <TextBox Width="100" Height="30" IsEnabled="False" Text="0.00" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <Label Content="生产数量:" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <TextBox Width="100" Height="30" IsEnabled="False" Text="0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <Label Content="加工分区:" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <TextBox Width="100" Height="30" IsEnabled="False" Text="0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <Label Content="加工时间:" FontSize="14.25pt" FontFamily="KaiTi"/>
+                <TextBox Width="100" Height="30" IsEnabled="False" Text="00:00:00" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="14.25pt" FontFamily="KaiTi"/>
+
+            </StackPanel>
+        </Grid>
     </Grid>
 </UserControl>
