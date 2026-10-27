@@ -283,7 +283,36 @@
     <Grid Background="#f0f0f0">
         <TabControl ItemContainerStyle="{DynamicResource TabControlItemContainerStyle1}" Style="{DynamicResource TabControlStyle1}" FontSize="14.25pt" FontFamily="KaiTi" Background="#f0f0f0">
             <TabItem Width="70" Height="30" Header="轴控制">
-                
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="4*"/>
+                        <RowDefinition Height="1*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!--第1行1列-->
+                    <Grid Grid.Row="0" Grid.Column="0">
+                        
+                    </Grid>
+
+                    <!--第1行2列-->
+                    <Grid Grid.Row="0" Grid.Column="1">
+
+                    </Grid>
+
+                    <!--第2行1列-->
+                    <Grid Grid.Row="1" Grid.Column="0">
+
+                    </Grid>
+
+                    <!--第2行2列-->
+                    <Grid Grid.Row="1" Grid.Column="1">
+
+                    </Grid>
+                </Grid>
             </TabItem>
             <TabItem Width="70" Height="30" Header="轴状态">
                 
