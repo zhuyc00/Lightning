@@ -16,9 +16,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Resources\BlowL.png" />
+    <None Remove="Resources\BlowR.png" />
     <None Remove="Resources\pause.png" />
     <None Remove="Resources\play.png" />
+    <None Remove="Resources\Pump.png" />
     <None Remove="Resources\stop.png" />
+    <None Remove="Resources\Vacuum.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -27,14 +31,26 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Resources\BlowL.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\BlowR.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\pause.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\play.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Pump.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\stop.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Vacuum.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
 
