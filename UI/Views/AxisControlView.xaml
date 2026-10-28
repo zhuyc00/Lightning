@@ -365,9 +365,33 @@
                         <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource RoundedButtonStyle}" Content="ZR+" Background="#d7e4f2" Width="50" Height="50" FontSize="14.25pt" FontFamily="KaiTi"/>
                     </Grid>
 
-                    <!--第1行2列-->
-                    <Grid Grid.Row="0" Grid.Column="1">
-                    
+                    <!--第2列-->
+                    <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="0.3*"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="1*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="L" FontSize="14.25pt" FontFamily="KaiTi" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="R" FontSize="14.25pt" FontFamily="KaiTi" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Content="激光焦点" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource RoundedButtonStyle}" Content="激光焦点" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Content="相机焦点" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="2" Grid.Column="1" Style="{StaticResource RoundedButtonStyle}" Content="相机焦点" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="3" Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Content="切至振镜" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="3" Grid.Column="1" Style="{StaticResource RoundedButtonStyle}" Content="切至振镜" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="4" Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Content="切至相机" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="4" Grid.Column="1" Style="{StaticResource RoundedButtonStyle}" Content="切至相机" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="5" Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Content="一切回零" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="5" Grid.Column="1" Style="{StaticResource RoundedButtonStyle}" Content="停止运动" Background="#d7e4f2" Width="90" Height="40" FontSize="14.25pt" FontFamily="KaiTi"/>
                     </Grid>
 
                     <!--第2行1列-->
@@ -391,11 +415,6 @@
                         <Button Grid.Column="3" Style="{StaticResource RoundedButtonStyle}" Background="#d7e4f2" Width="40" Height="38">
                             <Image Source="/Resources/Vacuum.png"/>
                         </Button>
-                    </Grid>
-
-                    <!--第2行2列-->
-                    <Grid Grid.Row="1" Grid.Column="1">
-
                     </Grid>
                 </Grid>
             </TabItem>
