@@ -1,17 +1,19 @@
-﻿using Domain.Interfaces;
+﻿using Application.Interfaces;
+using Application.Services;
+using Domain.Interfaces;
 using Infrastructure.Hardware.ZMotion;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Configuration;
 using System.Data;
 using System.Windows;
-
+using WpfApp = System.Windows.Application;
 namespace UI
 {
     /// <summary>
     /// Interaction logic for App.xaml
     /// </summary>
-    public partial class App : Application
+    public partial class App : WpfApp
     {
         public App()
         {
@@ -23,7 +25,7 @@ namespace UI
         /// <summary>
         /// 当前APP实例
         /// </summary>
-        public new static App Current => (App)Application.Current;
+        public new static App Current => (App)WpfApp.Current;
 
         /// <summary>
         /// 解析应用服务实例
@@ -39,11 +41,10 @@ namespace UI
 
             // 注册服务
             services.AddSingleton<IMotionService, ZmotionMotionService>();
+            services.AddSingleton<IAxisAppService, AxisAppService>();
 
             return services.BuildServiceProvider();
         }
 
     }
-    
-    
 }

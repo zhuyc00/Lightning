@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace UI.ViewModels
 {
-    public class AxisControlViewModel
+    public class AxisControlViewModel : ViewModelBase
     {
+
     }
 }

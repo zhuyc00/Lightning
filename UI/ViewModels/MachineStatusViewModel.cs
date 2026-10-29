@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace UI.ViewModels
 {
-    class MachineStatusViewModel
+    public class MachineStatusViewModel:ViewModelBase
     {
     }
 }
