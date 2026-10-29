@@ -1,9 +1,11 @@
-﻿using System;
+﻿using cszmcaux;
+using Domain.Interfaces;
+using Domain.Models.Motion;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Domain.Interfaces;
 
 namespace Infrastructure.Hardware.ZMotion
 {
@@ -24,6 +26,11 @@ namespace Infrastructure.Hardware.ZMotion
         /// </summary>
         private readonly string configPath;
 
+        /// <summary>
+        /// 是否初始化
+        /// </summary>
+        public bool IsInitialized { get; private set; }
+
         public ZmotionMotionService(string _ip, string _configPath)
         {
             ip = _ip;
@@ -32,12 +39,32 @@ namespace Infrastructure.Hardware.ZMotion
 
         public bool Init()
         {
-            throw new NotImplementedException();
+            if(IsInitialized == true)
+            {
+                return true;
+            }
+
+            var configs = GetConfigs();
+
+
+
+            return true;
         }
+
+        public List<AxisParameter> GetConfigs()
+        {
+            return null;
+        }
+
+        public bool SaveConfigs()
+        {
+            return true;
+        }
+
 
         public bool Enable(int axisID)
         {
-            throw new NotImplementedException();
+            return zmcaux.ZAux_Direct_SetAxisEnable(handle, axisID, 1) == 0;
         }
 
         public bool Disable(int axisID)
@@ -47,22 +74,22 @@ namespace Infrastructure.Hardware.ZMotion
 
         public bool SetSpeed(int axisID, double vel, double acc)
         {
-            throw new NotImplementedException();
+            return zmcaux.ZAux_Direct_SetAccel(handle, axisID, (float)acc) == 0;
         }
 
         public bool MoveRel(int axisID, double distance)
         {
-            throw new NotImplementedException();
+            return zmcaux.ZAux_Direct_Single_Move(handle, axisID, (float)distance) == 0;
         }
 
         public bool MoveAbs(int axisID, double pos)
         {
-            throw new NotImplementedException();
+            return zmcaux.ZAux_Direct_Single_MoveAbs(handle, axisID, (float)pos) == 0;
         }
 
-        public bool MoveJog(int axisID, bool direction)
+        public bool MoveJog(int axisID, int direction)
         {
-            throw new NotImplementedException();
+            return zmcaux.ZAux_Direct_Single_Vmove(handle, axisID, direction) == 0;
         }
     }
 }

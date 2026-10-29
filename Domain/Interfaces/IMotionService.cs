@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Domain.Models.Motion;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,23 @@ namespace Domain.Interfaces
 {
     public interface IMotionService
     {
+        /// <summary>
+        /// 初始化
+        /// </summary>
+        /// <returns></returns>
         public bool Init();
+
+        /// <summary>
+        /// 获取轴配置
+        /// </summary>
+        /// <returns></returns>
+        public List<AxisParameter> GetConfigs();
+
+        /// <summary>
+        /// 保存轴配置
+        /// </summary>
+        /// <returns></returns>
+        public bool SaveConfigs();
 
         /// <summary>
         /// 轴使能
@@ -53,9 +70,9 @@ namespace Domain.Interfaces
         /// Jog运动
         /// </summary>
         /// <param name="axisId">轴ID</param>
-        /// <param name="direction">运动距离</param>
+        /// <param name="direction">运动方向 1正向 -1负向</param>
         /// <returns></returns>
-        public bool MoveJog(int axisID, bool direction);
+        public bool MoveJog(int axisID, int direction);
 
         
     }
