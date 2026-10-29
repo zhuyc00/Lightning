@@ -41,7 +41,6 @@ namespace UI
 
             // 注册服务
             services.AddSingleton<IMotionService, ZmotionMotionService>();
-            services.AddSingleton<IAxisAppService, AxisAppService>();
 
             return services.BuildServiceProvider();
         }
