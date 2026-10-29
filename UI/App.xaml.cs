@@ -33,17 +33,13 @@ namespace UI
         // 配置服务
         public static IServiceProvider ConfigureServices()
         {
-            //1️⃣ 定义一个服务集合，服务集合编译之后，产生一个ServiceProvider
-            // 而ServiceProvider类型实现了IServiceProvider接口
             var services = new ServiceCollection();
 
             // 注册ViewModel
 
-
             // 注册服务
             services.AddSingleton<IMotionService, ZmotionMotionService>();
 
-            //3️⃣ 构建服务提供器 services.BuildServiceProvider() 并返回
             return services.BuildServiceProvider();
         }
 
