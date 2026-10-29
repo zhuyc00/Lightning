@@ -8,5 +8,41 @@ namespace Application.Interfaces
 {
     public interface IManualOperationAppService
     {
+        /// <summary>
+        /// 相对运动
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="distance">运动距离</param>
+        /// <returns></returns>
+        public bool RelMove(int axisID, double distance);
+
+        /// <summary>
+        /// Jog运动
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="direction">运动方向</param>
+        /// <returns></returns>
+        public bool JogMove(int axisID, double direction);
+
+        /// <summary>
+        /// 运动到指定位置(上料位、下料位、左平台相机焦点...)
+        /// </summary>
+        /// <returns></returns>
+        public bool MoveToNamedPosition();
+
+        /// <summary>
+        /// 停止所有轴的动作
+        /// </summary>
+        /// <returns></returns>
+        public bool StopAll();
+
+        /// <summary>
+        /// 回零
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <returns></returns>
+        public bool HomeAxis(int axisID);
+
+
     }
 }
