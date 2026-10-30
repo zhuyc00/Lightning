@@ -27,9 +27,6 @@ namespace UI.Views
             this.DataContext = new AxisControlViewModel();
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
+        
     }
 }
