@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.Input;
+﻿using Application.Interfaces;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,32 +11,45 @@ namespace UI.ViewModels
     public partial class AxisControlViewModel : ViewModelBase
     {
 
+        private readonly IManualOperationAppService manualOperationAppService;
 
-        public AxisControlViewModel()
+        public AxisControlViewModel(IManualOperationAppService _manualOperationAppService)
         {
-
+            manualOperationAppService = _manualOperationAppService;
         }
 
         #region X轴
 
+        /// <summary>
+        /// X轴相对运动Up
+        /// </summary>
         [RelayCommand]
         private void XAxisMoveLeftUp()
         {
 
         }
 
+        /// <summary>
+        /// X轴Jog运动Up
+        /// </summary>
         [RelayCommand]
         private void XAxisMoveRightUp()
         {
 
         }
 
+        /// <summary>
+        /// X轴相对运动Down
+        /// </summary>
         [RelayCommand]
         private void XAxisMoveLeftDown()
         {
 
         }
 
+        /// <summary>
+        /// X轴Jog运动Down
+        /// </summary>
         [RelayCommand]
         private void XAxisMoveRightDown()
         {
@@ -46,24 +60,36 @@ namespace UI.ViewModels
 
         #region Y轴
 
+        /// <summary>
+        /// Y轴相对运动Up
+        /// </summary>
         [RelayCommand]
         private void YAxisMoveLeftUp()
         {
 
         }
 
+        /// <summary>
+        /// Y轴Jog运动Up
+        /// </summary>
         [RelayCommand]
         private void YAxisMoveRightUp()
         {
 
         }
 
+        /// <summary>
+        /// Y轴相对运动Down
+        /// </summary>
         [RelayCommand]
         private void YAxisMoveLeftDown()
         {
 
         }
 
+        /// <summary>
+        /// Y轴Jog运动Down
+        /// </summary>
         [RelayCommand]
         private void YAxisMoveRightDown()
         {
@@ -75,24 +101,36 @@ namespace UI.ViewModels
 
         #region ZL轴
 
+        /// <summary>
+        /// ZL轴相对运动Up
+        /// </summary>
         [RelayCommand]
         private void ZLAxisMoveLeftUp()
         {
 
         }
 
+        /// <summary>
+        /// ZL轴Jog运动Up
+        /// </summary>
         [RelayCommand]
         private void ZLAxisMoveRightUp()
         {
 
         }
 
+        /// <summary>
+        /// ZL轴相对运动Down
+        /// </summary>
         [RelayCommand]
         private void ZLAxisMoveLeftDown()
         {
 
         }
 
+        /// <summary>
+        /// ZL轴Jog运动Down
+        /// </summary>
         [RelayCommand]
         private void ZLAxisMoveRightDown()
         {
@@ -102,24 +140,36 @@ namespace UI.ViewModels
 
         #region ZR轴
 
+        /// <summary>
+        /// ZR轴相对运动Up
+        /// </summary>
         [RelayCommand]
         private void ZRAxisMoveLeftUp()
         {
 
         }
 
+        /// <summary>
+        /// ZR轴Jog运动Up
+        /// </summary>
         [RelayCommand]
         private void ZRAxisMoveRightUp()
         {
 
         }
 
+        /// <summary>
+        /// ZR轴相对运动Down
+        /// </summary>
         [RelayCommand]
         private void ZRAxisMoveLeftDown()
         {
 
         }
 
+        /// <summary>
+        /// ZR轴Jog运动Down
+        /// </summary>
         [RelayCommand]
         private void ZRAxisMoveRightDown()
         {
