@@ -406,7 +406,16 @@
                             </i:Interaction.Triggers>
                         </Button>
 
-                        <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Content="ZL+" Background="#d7e4f2" Width="50" Height="50" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Content="ZL+" Background="#d7e4f2" Width="50" Height="50" FontSize="14.25pt" FontFamily="KaiTi">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ZLAxisMoveLeftUpCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="MouseRightButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding ZLAxisMoveRightUpCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
                         <Button Grid.Row="2" Grid.Column="1" Style="{StaticResource RoundedButtonStyle}" Content="Y+" Background="#d7e4f2" Width="50" Height="50" FontSize="14.25pt" FontFamily="KaiTi">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
@@ -417,7 +426,16 @@
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </Button>
-                        <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource RoundedButtonStyle}" Content="ZR+" Background="#d7e4f2" Width="50" Height="50" FontSize="14.25pt" FontFamily="KaiTi"/>
+                        <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource RoundedButtonStyle}" Content="ZR+" Background="#d7e4f2" Width="50" Height="50" FontSize="14.25pt" FontFamily="KaiTi">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ZRAxisMoveLeftUpCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="MouseRightButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding ZRAxisMoveRightUpCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
                     </Grid>
 
                     <!--第2列-->

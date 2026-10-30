@@ -76,6 +76,18 @@ namespace UI.ViewModels
         #region ZL轴
 
         [RelayCommand]
+        private void ZLAxisMoveLeftUp()
+        {
+
+        }
+
+        [RelayCommand]
+        private void ZLAxisMoveRightUp()
+        {
+
+        }
+
+        [RelayCommand]
         private void ZLAxisMoveLeftDown()
         {
 
@@ -89,6 +101,18 @@ namespace UI.ViewModels
         #endregion
 
         #region ZR轴
+
+        [RelayCommand]
+        private void ZRAxisMoveLeftUp()
+        {
+
+        }
+
+        [RelayCommand]
+        private void ZRAxisMoveRightUp()
+        {
+
+        }
 
         [RelayCommand]
         private void ZRAxisMoveLeftDown()
