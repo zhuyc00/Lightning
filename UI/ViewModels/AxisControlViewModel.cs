@@ -16,6 +16,63 @@ namespace UI.ViewModels
 
         }
 
+        #region X轴
+
+        [RelayCommand]
+        private void XAxisMoveLeftUp()
+        {
+
+        }
+
+        [RelayCommand]
+        private void XAxisMoveRightUp()
+        {
+
+        }
+
+        [RelayCommand]
+        private void XAxisMoveLeftDown()
+        {
+
+        }
+
+        [RelayCommand]
+        private void XAxisMoveRightDown()
+        {
+
+        }
+
+        #endregion
+
+        #region Y轴
+
+        [RelayCommand]
+        private void YAxisMoveLeftUp()
+        {
+
+        }
+
+        [RelayCommand]
+        private void YAxisMoveRightUp()
+        {
+
+        }
+
+        [RelayCommand]
+        private void YAxisMoveLeftDown()
+        {
+
+        }
+
+        [RelayCommand]
+        private void YAxisMoveRightDown()
+        {
+
+        }
+
+        #endregion
+
+
         #region ZL轴
 
         [RelayCommand]
