@@ -47,7 +47,6 @@ namespace UI.ViewModels
             {
                 MessageBox.Show("X轴运动出现异常!");
             }
-            
         }
 
         /// <summary>
@@ -75,7 +74,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void XAxisMoveLeftDown()
         {
-
+            try
+            {
+                if (manualOperationAppService.RelMove(0, -1 * relativeDistance) == false)
+                {
+                    MessageBox.Show("X轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("X轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -84,7 +93,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void XAxisMoveRightDown()
         {
-
+            try
+            {
+                if (manualOperationAppService.JogMove(0, -1) == false)
+                {
+                    MessageBox.Show("X轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("X轴运动出现异常!");
+            }
         }
 
         #endregion
@@ -97,7 +116,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void YAxisMoveLeftUp()
         {
-
+            try
+            {
+                if (manualOperationAppService.RelMove(1, relativeDistance) == false)
+                {
+                    MessageBox.Show("Y轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Y轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -106,7 +135,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void YAxisMoveRightUp()
         {
-
+            try
+            {
+                if (manualOperationAppService.JogMove(1, 1) == false)
+                {
+                    MessageBox.Show("Y轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Y轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -115,7 +154,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void YAxisMoveLeftDown()
         {
-
+            try
+            {
+                if (manualOperationAppService.RelMove(1, -1 * relativeDistance) == false)
+                {
+                    MessageBox.Show("Y轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Y轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -124,11 +173,20 @@ namespace UI.ViewModels
         [RelayCommand]
         private void YAxisMoveRightDown()
         {
-
+            try
+            {
+                if (manualOperationAppService.JogMove(1, -1) == false)
+                {
+                    MessageBox.Show("Y轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Y轴运动出现异常!");
+            }
         }
 
         #endregion
-
 
         #region ZL轴
 
@@ -138,7 +196,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void ZLAxisMoveLeftUp()
         {
-
+            try
+            {
+                if (manualOperationAppService.RelMove(2, relativeDistance) == false)
+                {
+                    MessageBox.Show("ZL轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ZL轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -147,7 +215,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void ZLAxisMoveRightUp()
         {
-
+            try
+            {
+                if (manualOperationAppService.JogMove(2, 1) == false)
+                {
+                    MessageBox.Show("ZL轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ZL轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -156,7 +234,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void ZLAxisMoveLeftDown()
         {
-
+            try
+            {
+                if (manualOperationAppService.RelMove(2, -1 * relativeDistance) == false)
+                {
+                    MessageBox.Show("ZL轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ZL轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -165,7 +253,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void ZLAxisMoveRightDown()
         {
-
+            try
+            {
+                if (manualOperationAppService.JogMove(2, -1) == false)
+                {
+                    MessageBox.Show("ZL轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ZL轴运动出现异常!");
+            }
         }
         #endregion
 
@@ -177,7 +275,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void ZRAxisMoveLeftUp()
         {
-
+            try
+            {
+                if (manualOperationAppService.RelMove(3, relativeDistance) == false)
+                {
+                    MessageBox.Show("ZR轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ZR轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -186,7 +294,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void ZRAxisMoveRightUp()
         {
-
+            try
+            {
+                if (manualOperationAppService.JogMove(3, 1) == false)
+                {
+                    MessageBox.Show("ZR轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ZR轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -195,7 +313,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void ZRAxisMoveLeftDown()
         {
-
+            try
+            {
+                if (manualOperationAppService.RelMove(3, -1 * relativeDistance) == false)
+                {
+                    MessageBox.Show("ZR轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ZR轴运动出现异常!");
+            }
         }
 
         /// <summary>
@@ -204,7 +332,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void ZRAxisMoveRightDown()
         {
-
+            try
+            {
+                if (manualOperationAppService.JogMove(3, -1) == false)
+                {
+                    MessageBox.Show("ZR轴运动失败!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ZR轴运动出现异常!");
+            }
         }
 
 

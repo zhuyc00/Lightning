@@ -95,7 +95,12 @@ namespace Infrastructure.Hardware.ZMotion
 
         public bool MoveAbs(int axisID, double pos)
         {
-            return zmcaux.ZAux_Direct_Single_MoveAbs(handle, axisID, (float)pos) == 0;
+            int ret = zmcaux.ZAux_Direct_Single_MoveAbs(handle, axisID, (float)pos);
+            if (ret != 0) // todo: 记录错误码
+            {
+                return false;
+            }
+            return true;
         }
 
         public bool MoveJog(int axisID, int direction)
