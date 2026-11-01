@@ -45,7 +45,7 @@ namespace UI.ViewModels
             }
             catch(Exception ex)
             {
-
+                MessageBox.Show("X轴运动出现异常!");
             }
             
         }

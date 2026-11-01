@@ -84,7 +84,12 @@ namespace Infrastructure.Hardware.ZMotion
 
         public bool MoveRel(int axisID, double distance)
         {
-            return zmcaux.ZAux_Direct_Single_Move(handle, axisID, (float)distance) == 0;
+            int ret = zmcaux.ZAux_Direct_Single_Move(handle, axisID, (float)distance);
+            if (ret != 0) // todo: 记录错误码
+            {
+                return false;
+            }
+            return true;
         }
 
         public bool MoveAbs(int axisID, double pos)
