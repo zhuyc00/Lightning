@@ -40,7 +40,7 @@ namespace UI.ViewModels
             {
                 if(manualOperationAppService.RelMove(0, relativeDistance) == false)
                 {
-                    MessageBox.Show("相对运动失败!!!");
+                    MessageBox.Show("X轴运动失败!");
                 }
             }
             catch(Exception ex)
@@ -56,7 +56,17 @@ namespace UI.ViewModels
         [RelayCommand]
         private void XAxisMoveRightUp()
         {
-
+            try
+            {
+                if(manualOperationAppService.JogMove(0, 1) == false)
+                {
+                    MessageBox.Show("X轴运动失败!");
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("X轴运动出现异常!");
+            }
         }
 
         /// <summary>

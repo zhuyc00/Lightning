@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace Infrastructure.Hardware.ZMotion
 {
@@ -99,7 +100,12 @@ namespace Infrastructure.Hardware.ZMotion
 
         public bool MoveJog(int axisID, int direction)
         {
-            return zmcaux.ZAux_Direct_Single_Vmove(handle, axisID, direction) == 0;
+            int ret = zmcaux.ZAux_Direct_Single_Vmove(handle, axisID, direction);
+            if (ret != 0) // todo: 记录错误码
+            {
+                return false;
+            }
+            return true;
         }
     }
 }

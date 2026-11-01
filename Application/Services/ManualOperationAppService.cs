@@ -16,9 +16,9 @@ namespace Application.Services
             motionService = _motionService;
         }
 
-        public bool JogMove(int axisID, double direction)
+        public bool JogMove(int axisID, int direction)
         {
-            return true;
+            return motionService.MoveJog(axisID, direction);
         }
 
         public bool RelMove(int axisID, double distance)

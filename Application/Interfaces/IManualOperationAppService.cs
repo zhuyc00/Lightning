@@ -20,9 +20,9 @@ namespace Application.Interfaces
         /// Jog运动
         /// </summary>
         /// <param name="axisID">轴ID</param>
-        /// <param name="direction">运动方向</param>
+        /// <param name="direction">运动方向 1正向 -1负向</param>
         /// <returns></returns>
-        public bool JogMove(int axisID, double direction);
+        public bool JogMove(int axisID, int direction);
 
         /// <summary>
         /// 运动到指定位置(上料位、下料位、左平台相机焦点...)
