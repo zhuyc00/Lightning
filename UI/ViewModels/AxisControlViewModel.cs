@@ -1,10 +1,12 @@
 ﻿using Application.Interfaces;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace UI.ViewModels
 {
@@ -13,7 +15,15 @@ namespace UI.ViewModels
 
         private readonly IManualOperationAppService manualOperationAppService;
 
-        public AxisControlViewModel(IManualOperationAppService _manualOperationAppService)
+        [ObservableProperty]
+        private double relativeDistance;
+
+        public AxisControlViewModel()
+        {
+
+        }
+
+        public AxisControlViewModel(IManualOperationAppService _manualOperationAppService):this()
         {
             manualOperationAppService = _manualOperationAppService;
         }
@@ -26,7 +36,18 @@ namespace UI.ViewModels
         [RelayCommand]
         private void XAxisMoveLeftUp()
         {
+            try
+            {
+                if(manualOperationAppService.RelMove(0, relativeDistance) == false)
+                {
+                    MessageBox.Show("相对运动失败!!!");
+                }
+            }
+            catch(Exception ex)
+            {
 
+            }
+            
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 ﻿using Application.Interfaces;
+using Domain.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,29 +10,35 @@ namespace Application.Services
 {
     public class ManualOperationAppService : IManualOperationAppService
     {
+        private readonly IMotionService motionService;
+        public ManualOperationAppService(IMotionService _motionService)
+        {
+            motionService = _motionService;
+        }
+
         public bool JogMove(int axisID, double direction)
         {
-            throw new NotImplementedException();
+            return true;
         }
 
         public bool RelMove(int axisID, double distance)
         {
-            throw new NotImplementedException();
+            return motionService.MoveRel(axisID, distance);
         }
 
         public bool MoveToNamedPosition()
         {
-            throw new NotImplementedException();
+            return true;
         }
 
         public bool StopAll()
         {
-            throw new NotImplementedException();
+            return true;
         }
 
         public bool HomeAxis(int axisID)
         {
-            throw new NotImplementedException();
+            return true;
         }
     }
 }

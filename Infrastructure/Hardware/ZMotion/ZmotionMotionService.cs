@@ -31,7 +31,12 @@ namespace Infrastructure.Hardware.ZMotion
         /// </summary>
         public bool IsInitialized { get; private set; }
 
-        public ZmotionMotionService(string _ip, string _configPath)
+        public ZmotionMotionService()
+        {
+
+        }
+
+        public ZmotionMotionService(string _ip, string _configPath):this()
         {
             ip = _ip;
             configPath = _configPath;

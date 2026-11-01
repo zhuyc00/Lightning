@@ -7,6 +7,7 @@ using System;
 using System.Configuration;
 using System.Data;
 using System.Windows;
+using UI.ViewModels;
 using WpfApp = System.Windows.Application;
 namespace UI
 {
@@ -38,6 +39,7 @@ namespace UI
             var services = new ServiceCollection();
 
             // 注册ViewModel
+            services.AddSingleton<AxisControlViewModel>();
 
             // 注册服务
             services.AddSingleton<IMotionService, ZmotionMotionService>();
