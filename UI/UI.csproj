@@ -18,6 +18,7 @@
   <ItemGroup>
     <None Remove="Resources\BlowL.png" />
     <None Remove="Resources\BlowR.png" />
+    <None Remove="Resources\lightning.png" />
     <None Remove="Resources\pause.png" />
     <None Remove="Resources\play.png" />
     <None Remove="Resources\Pump.png" />
@@ -44,6 +45,9 @@
     </Resource>
     <Resource Include="Resources\BlowR.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\lightning.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\pause.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
