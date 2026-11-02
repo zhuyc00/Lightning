@@ -347,6 +347,12 @@ namespace UI.ViewModels
 
 
         #endregion
+
+        [RelayCommand]
+        private void SwitchVacuum()
+        {
+
+        }
     }
 
 }
