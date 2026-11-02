@@ -74,6 +74,31 @@ namespace Domain.Interfaces
         /// <returns></returns>
         public bool MoveJog(int axisID, int direction);
 
+        /// <summary>
+        /// 读取IO输入口状态
+        /// </summary>
+        /// <param name="inPort">输入口</param>
+        /// <param name="value">状态</param>
+        /// <returns></returns>
+        public bool GetIn(int inPort, out uint value);
+
+        /// <summary>
+        /// 设置IO输出口状态
+        /// </summary>
+        /// <param name="outPort">输出口</param>
+        /// <param name="value">状态</param>
+        /// <returns></returns>
+        public bool SetOut(int outPort, uint value);
+
+        /// <summary>
+        /// 读取IO输出口状态
+        /// </summary>
+        /// <param name="inPort">输出口</param>
+        /// <param name="value">状态</param>
+        /// <returns></returns>
+        public bool GetOut(int outPort, out uint value);
+
         
+
     }
 }
