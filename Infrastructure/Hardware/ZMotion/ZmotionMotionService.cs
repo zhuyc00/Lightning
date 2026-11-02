@@ -112,5 +112,16 @@ namespace Infrastructure.Hardware.ZMotion
             }
             return true;
         }
+
+        public bool GetIn(int inPort, out uint value)
+        {
+            value = 0;
+            int ret = zmcaux.ZAux_Direct_GetIn(handle, inPort, ref value);
+            if (ret != 0) // todo: 记录错误码
+            {
+                return false;
+            }
+            return true;
+        }
     }
 }
