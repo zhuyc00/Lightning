@@ -46,6 +46,9 @@ namespace Application.Services
             return motionService.SetOut(0, status);
         }
 
-
+        public bool SwitchPump(uint status)
+        {
+            return motionService.SetOut(1, status);
+        }
     }
 }

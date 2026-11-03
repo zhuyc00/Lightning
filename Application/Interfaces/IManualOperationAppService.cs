@@ -49,5 +49,12 @@ namespace Application.Interfaces
         /// <param name="status">状态</param>
         /// <returns></returns>
         public bool SwitchVacuum(uint status);
+
+        /// <summary>
+        /// 切换抽尘状态
+        /// </summary>
+        /// <param name="status">状态</param>
+        /// <returns></returns>
+        public bool SwitchPump(uint status);
     }
 }

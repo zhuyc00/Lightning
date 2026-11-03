@@ -367,6 +367,26 @@ namespace UI.ViewModels
                 MessageBox.Show("切换真空状态出现异常！");
             }
         }
+
+        /// <summary>
+        /// 切换抽尘状态
+        /// </summary>
+        [RelayCommand]
+        private void SwitchPump()
+        {
+            try
+            {
+                uint status = 1;
+                if(manualOperationAppService.SwitchPump(status) == false)
+                {
+                    MessageBox.Show("切换抽尘状态失败！");
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("切换抽尘状态出现异常！");
+            }
+        }
     }
 
 }
