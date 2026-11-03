@@ -348,6 +348,9 @@ namespace UI.ViewModels
 
         #endregion
 
+        /// <summary>
+        /// 切换真空状态
+        /// </summary>
         [RelayCommand]
         private void SwitchVacuum()
         {
