@@ -476,7 +476,7 @@
                             <ColumnDefinition Width="1*"/>
                         </Grid.ColumnDefinitions>
 
-                        <Button Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Background="#d7e4f2" Width="40" Height="38">
+                        <Button Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Command="{Binding SwitchBlowLCommand}" Background="#d7e4f2" Width="40" Height="38">
                             <Image Source="/Resources/BlowL.png"/>
                         </Button>
                         <Button Grid.Column="1" Style="{StaticResource RoundedButtonStyle}" Command="{Binding SwitchBlowRCommand}" Background="#d7e4f2" Width="40" Height="38">

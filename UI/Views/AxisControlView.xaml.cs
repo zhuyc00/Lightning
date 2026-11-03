@@ -27,7 +27,5 @@ namespace UI.Views
             InitializeComponent();
             this.DataContext = App.Current.Services.GetService<AxisControlViewModel>();
         }
-
-        
     }
 }

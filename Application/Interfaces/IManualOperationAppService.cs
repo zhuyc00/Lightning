@@ -58,10 +58,17 @@ namespace Application.Interfaces
         public bool SwitchPump(uint status);
 
         /// <summary>
-        /// 
+        /// 切换R吹气状态
         /// </summary>
-        /// <param name="status"></param>
+        /// <param name="status">状态</param>
         /// <returns></returns>
         public bool SwitchBlowR(uint status);
+
+        /// <summary>
+        /// 切换L吹气状态
+        /// </summary>
+        /// <param name="status">状态</param>
+        /// <returns></returns>
+        public bool SwitchBlowL(uint status);
     }
 }

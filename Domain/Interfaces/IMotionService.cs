@@ -97,8 +97,5 @@ namespace Domain.Interfaces
         /// <param name="value">状态</param>
         /// <returns></returns>
         public bool GetOut(int outPort, out uint value);
-
-        
-
     }
 }

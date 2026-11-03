@@ -407,6 +407,26 @@ namespace UI.ViewModels
                 MessageBox.Show("切换R吹气状态出现异常！");
             }
         }
+
+        /// <summary>
+        /// 切换L吹气状态
+        /// </summary>
+        [RelayCommand]
+        private void SwitchBlowL()
+        {
+            try
+            {
+                uint status = 1;
+                if(manualOperationAppService.SwitchBlowL(status) == false)
+                {
+                    MessageBox.Show("切换L吹气状态失败！");
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("切换L吹气状态出现异常！");
+            }
+        }
     }
 
 }
