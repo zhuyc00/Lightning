@@ -351,7 +351,18 @@ namespace UI.ViewModels
         [RelayCommand]
         private void SwitchVacuum()
         {
-
+            try
+            {
+                uint status = 1;
+                if(manualOperationAppService.SwitchVacuum(status) == false)
+                {
+                    MessageBox.Show("切换真空状态失败!");
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("切换真空状态出现异常！");
+            }
         }
     }
 

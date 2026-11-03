@@ -40,5 +40,12 @@ namespace Application.Services
         {
             return true;
         }
+
+        public bool SwitchVacuum(uint status)
+        {
+            return motionService.SetOut(0, status);
+        }
+
+
     }
 }

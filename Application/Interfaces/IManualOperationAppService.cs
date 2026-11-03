@@ -43,6 +43,11 @@ namespace Application.Interfaces
         /// <returns></returns>
         public bool HomeAxis(int axisID);
 
-
+        /// <summary>
+        /// 切换真空状态
+        /// </summary>
+        /// <param name="status">状态</param>
+        /// <returns></returns>
+        public bool SwitchVacuum(uint status);
     }
 }
