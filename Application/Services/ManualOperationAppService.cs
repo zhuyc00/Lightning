@@ -50,5 +50,10 @@ namespace Application.Services
         {
             return motionService.SetOut(1, status);
         }
+
+        public bool SwitchBlowR(uint status)
+        {
+            return motionService.SetOut(2, status);
+        }
     }
 }
