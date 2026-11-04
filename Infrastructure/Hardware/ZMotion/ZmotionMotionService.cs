@@ -18,9 +18,16 @@ namespace Infrastructure.Hardware.ZMotion
         private IntPtr handle = IntPtr.Zero;
 
         /// <summary>
+        /// 与控制器连接方式
+        /// </summary>
+        private readonly int connectType = 2;
+
+        /// <summary>
         /// 网口地址
         /// </summary>
         private readonly string ip;
+
+        private readonly uint uims = 100;
 
         /// <summary>
         /// 配置文件路径
@@ -41,6 +48,7 @@ namespace Infrastructure.Hardware.ZMotion
         {
             ip = _ip;
             configPath = _configPath;
+
         }
 
         public bool Init()
@@ -50,10 +58,13 @@ namespace Infrastructure.Hardware.ZMotion
                 return true;
             }
 
+            // 与控制器建立链接失败
+            if(OpenConnect(connectType, ip, uims) == false)
+            {
+                return false;
+            }
+
             var configs = GetConfigs();
-
-
-
             return true;
         }
 
@@ -67,6 +78,10 @@ namespace Infrastructure.Hardware.ZMotion
             return true;
         }
 
+        public bool OpenConnect(int connectType, string connectString, uint uims)
+        {
+            return zmcaux.ZAux_FastOpen(connectType, connectString, uims, out handle) == 0;
+        }
 
         public bool Enable(int axisID)
         {
