@@ -33,6 +33,18 @@ namespace Application.Services
 
         public bool StopAll()
         {
+            if(motionService.StopMove(0) == false)
+            {
+                return false;
+            }
+            if(motionService.StopMove(1) == false)
+            {
+                return false;
+            }
+            if(motionService.StopMove(2) == false)
+            {
+                return false;
+            }
             return true;
         }
 

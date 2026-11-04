@@ -82,6 +82,13 @@ namespace Domain.Interfaces
         public bool GoHome(int axisID);
 
         /// <summary>
+        /// 停止轴的动作
+        /// </summary>
+        /// <param name="axisID">轴号</param>
+        /// <returns></returns>
+        public bool StopMove(int axisID);
+
+        /// <summary>
         /// 读取IO输入口状态
         /// </summary>
         /// <param name="inPort">输入口</param>

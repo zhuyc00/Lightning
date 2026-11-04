@@ -76,5 +76,7 @@ namespace Application.Interfaces
         /// <param name="status">状态</param>
         /// <returns></returns>
         public bool SwitchBlowL(uint status);
+
+        
     }
 }

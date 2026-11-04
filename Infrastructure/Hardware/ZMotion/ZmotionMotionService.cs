@@ -123,6 +123,16 @@ namespace Infrastructure.Hardware.ZMotion
             return true;
         }
 
+        public bool StopMove(int axisID)
+        {
+            int ret = zmcaux.ZAux_Direct_Single_Cancel(handle, axisID, imode:3);
+            if(ret != 0) // todo：记录错误码
+            {
+                return false;
+            }
+            return true;
+        }
+
         public bool GetIn(int inPort, out uint value)
         {
             value = 0;

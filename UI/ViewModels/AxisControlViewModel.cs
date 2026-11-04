@@ -446,6 +446,25 @@ namespace UI.ViewModels
                 MessageBox.Show("一切回零出现异常！");
             }
         }
+
+        /// <summary>
+        /// 停止所有轴的动作
+        /// </summary>
+        [RelayCommand]
+        private void StopAll()
+        {
+            try
+            {
+                if(manualOperationAppService.StopAll() == false)
+                {
+                    MessageBox.Show("轴停失败！");
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("轴停出现异常！");
+            }
+        }
     }
 
 }
