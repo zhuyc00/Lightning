@@ -41,7 +41,13 @@ namespace Application.Interfaces
         /// </summary>
         /// <param name="axisID">轴ID</param>
         /// <returns></returns>
-        public bool HomeAxis(int axisID);
+        public Task<bool> HomeAxis(int axisID);
+
+        /// <summary>
+        /// 一切回零
+        /// </summary>
+        /// <returns></returns>
+        public bool AllHome();
 
         /// <summary>
         /// 切换真空状态

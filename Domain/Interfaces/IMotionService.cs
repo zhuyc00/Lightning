@@ -75,6 +75,13 @@ namespace Domain.Interfaces
         public bool MoveJog(int axisID, int direction);
 
         /// <summary>
+        /// 回零
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <returns></returns>
+        public bool GoHome(int axisID);
+
+        /// <summary>
         /// 读取IO输入口状态
         /// </summary>
         /// <param name="inPort">输入口</param>

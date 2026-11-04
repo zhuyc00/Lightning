@@ -427,6 +427,25 @@ namespace UI.ViewModels
                 MessageBox.Show("切换L吹气状态出现异常！");
             }
         }
+
+        /// <summary>
+        /// 一切回零
+        /// </summary>
+        [RelayCommand]
+        private void AllHome()
+        {
+            try
+            {
+                if (manualOperationAppService.AllHome() == false)
+                {
+                    MessageBox.Show("一切回零失败！");
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("一切回零出现异常！");
+            }
+        }
     }
 
 }

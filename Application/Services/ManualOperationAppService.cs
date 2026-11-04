@@ -36,9 +36,29 @@ namespace Application.Services
             return true;
         }
 
-        public bool HomeAxis(int axisID)
+        public Task<bool> HomeAxis(int axisID)
         {
-            return true;
+            return Task.Run(async () =>
+            {
+                return motionService.GoHome(axisID);
+            });
+        }
+
+        public bool AllHome()
+        {
+            // X轴
+            Task<bool> taskX = HomeAxis(0);
+            // Y轴
+            Task<bool> taskY = HomeAxis(1);
+            // Z轴
+            Task<bool> taskZ = HomeAxis(2);
+
+            Task.WaitAll(taskX, taskY, taskZ);
+            if(taskX.Result == true && taskY.Result == true && taskZ.Result == true)
+            {
+                return true;
+            }
+            return false;
         }
 
         public bool SwitchVacuum(uint status)
