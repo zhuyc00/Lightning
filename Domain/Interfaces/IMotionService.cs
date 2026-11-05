@@ -16,18 +16,6 @@ namespace Domain.Interfaces
         public bool Init();
 
         /// <summary>
-        /// 获取轴配置
-        /// </summary>
-        /// <returns></returns>
-        public List<AxisParameter> GetConfigs();
-
-        /// <summary>
-        /// 保存轴配置
-        /// </summary>
-        /// <returns></returns>
-        public bool SaveConfigs();
-
-        /// <summary>
         /// 轴使能
         /// </summary>
         /// <param name="axisID">轴ID</param>

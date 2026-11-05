@@ -23,6 +23,12 @@ namespace Infrastructure.Configuration.Ini
         public void SetPath(string _filePath)
         {
             filePath = _filePath;
+            DirectoryInfo directoryInfo = new DirectoryInfo(filePath);
+            var directoryPath = directoryInfo.Parent.FullName;
+            if (!Directory.Exists(directoryPath))
+            {
+                Directory.CreateDirectory(directoryPath);
+            }
         }
 
         public bool Write(string section, string key, object value)

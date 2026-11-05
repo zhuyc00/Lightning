@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces;
 using Application.Services;
 using Domain.Interfaces;
+using Infrastructure.Configuration.Ini;
 using Infrastructure.Hardware.ZMotion;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -42,15 +43,18 @@ namespace UI
             // 注册ViewModel
             services.AddSingleton<AxisControlViewModel>();
 
+
+            // 初始化轴
             string ip = "127.0.0.1";
             string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Configs", "SystemFile", "AxisParameter.ini");
-            var motionService = new ZmotionMotionService(ip, configPath);
+            var IniConfigService = new IniConfigService();
+            var motionService = new ZmotionMotionService(ip, configPath, IniConfigService);
             motionService.Init();
-
 
             // 注册服务
             services.AddSingleton<IMotionService>(motionService);
             services.AddSingleton<IManualOperationAppService, ManualOperationAppService>();
+            services.AddTransient<IIniConfigService, IniConfigService>();
 
             return services.BuildServiceProvider();
         }

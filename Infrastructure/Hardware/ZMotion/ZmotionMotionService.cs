@@ -1,6 +1,7 @@
 ﻿using cszmcaux;
 using Domain.Interfaces;
 using Domain.Models.Motion;
+using Infrastructure.Configuration.Ini;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,20 +35,18 @@ namespace Infrastructure.Hardware.ZMotion
         /// </summary>
         private readonly string configPath;
 
+        private readonly IIniConfigService iniConfigService;
+
         /// <summary>
         /// 是否初始化
         /// </summary>
         public bool IsInitialized { get; private set; }
 
-        public ZmotionMotionService()
-        {
-
-        }
-
-        public ZmotionMotionService(string _ip, string _configPath):this()
+        public ZmotionMotionService(string _ip, string _configPath, IIniConfigService _iniConfigService)
         {
             ip = _ip;
             configPath = _configPath;
+            iniConfigService = _iniConfigService;
         }
 
         public bool Init()
@@ -58,36 +57,45 @@ namespace Infrastructure.Hardware.ZMotion
             }
 
             // 与控制器建立链接失败
-            if(OpenConnect(connectType, ip, uims) == false)
+            if (OpenConnect(connectType, ip, uims) == false)
             {
                 return false;
             }
 
-            var configs = GetConfigs();
+            iniConfigService.SetPath(configPath);
 
-            for(int i = 0; i < configs.Count; i++)
+            var axisNames = iniConfigService.GetSections();
+
+            for (int i = 0; i < axisNames.Count; i++)
             {
-                var axis = configs[i];
-                SetSpeed(axis.AxisNum, axis.MoveSpeed);
-                SetAccel(axis.AxisNum, axis.AccSpeed);
-                SetDecel(axis.AxisNum, axis.AccSpeed);
-                SetSoftFsLimit(axis.AxisNum, (float)axis.MaxDistance);
-                SetSoftRsLimit(axis.AxisNum, -(float)axis.MaxDistance);
-                Enable(axis.AxisNum);
+                AxisParameter pr = new AxisParameter();
+                pr.AxisNum = Convert.ToInt32(iniConfigService.Read(axisNames[i], "AxisNum", 0));
+                pr.MoveSpeed = Convert.ToInt32(iniConfigService.Read(axisNames[i], "MoveSpeed", 0));
+                pr.JogSpeed = Convert.ToInt32(iniConfigService.Read(axisNames[i], "JogSpeed", 0));
+                pr.HomeSpeed = Convert.ToInt32(iniConfigService.Read(axisNames[i], "HomeSpeed", 0));
+                pr.AccSpeed = Convert.ToInt32(iniConfigService.Read(axisNames[i], "AccSpeed", 0));
+                pr.Pulse = Convert.ToDouble(iniConfigService.Read(axisNames[i], "Pulse", 0));
+                pr.HomeMode = Convert.ToInt32(iniConfigService.Read(axisNames[i], "HomeMode", 0));
+                pr.ToHomeBuffer = Convert.ToInt32(iniConfigService.Read(axisNames[i], "ToHomeBuffer", 1));
+                pr.Buffer = Convert.ToInt32(iniConfigService.Read(axisNames[i], "Buffer", 0));
+                pr.EnableCompensation = Convert.ToBoolean(iniConfigService.Read(axisNames[i], "EnableCompensation", false));
+                pr.MaxDistance = Convert.ToDouble(iniConfigService.Read(axisNames[i], "MaxDistance", 0));
+                pr.FallbackDistance = Convert.ToDouble(iniConfigService.Read(axisNames[i], "FallbackDistance", 0));
+                zmcaux.ZAux_Direct_SetAtype(handle, pr.AxisNum, 1);
+                zmcaux.ZAux_Direct_SetUnits(handle, pr.AxisNum, 1);
+                SetSpeed(pr.AxisNum, pr.MoveSpeed);
+                SetAccel(pr.AxisNum, pr.AccSpeed);
+                SetDecel(pr.AxisNum, pr.AccSpeed);
+                SetSoftFsLimit(pr.AxisNum, (float)pr.MaxDistance);
+                SetSoftRsLimit(pr.AxisNum, -(float)pr.MaxDistance);
+                Enable(pr.AxisNum);
             }
-            
+
+            IsInitialized = true;
             return true;
         }
 
-        public List<AxisParameter> GetConfigs()
-        {
-            return null;
-        }
-
-        public bool SaveConfigs()
-        {
-            return true;
-        }
+        
 
         public bool OpenConnect(int connectType, string connectString, uint uims)
         {
