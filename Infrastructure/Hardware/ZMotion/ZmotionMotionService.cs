@@ -68,9 +68,12 @@ namespace Infrastructure.Hardware.ZMotion
             for(int i = 0; i < configs.Count; i++)
             {
                 var axis = configs[i];
-                SetSpeed(axis.AxisNum, axis.AccSpeed, axis.AccSpeed);
-                SetSoftFsLimit(axis.AxisNum, 600);
-                SetSoftRsLimit(axis.AxisNum, -600);
+                SetSpeed(axis.AxisNum, axis.MoveSpeed);
+                SetAccel(axis.AxisNum, axis.AccSpeed);
+                SetDecel(axis.AxisNum, axis.AccSpeed);
+                SetSoftFsLimit(axis.AxisNum, (float)axis.MaxDistance);
+                SetSoftRsLimit(axis.AxisNum, -(float)axis.MaxDistance);
+                Enable(axis.AxisNum);
             }
             
             return true;
@@ -101,9 +104,24 @@ namespace Infrastructure.Hardware.ZMotion
             throw new NotImplementedException();
         }
 
-        public bool SetSpeed(int axisID, double vel, double acc)
+        public bool SetSpeed(int axisID, double vel)
         {
-            return zmcaux.ZAux_Direct_SetAccel(handle, axisID, (float)acc) == 0;
+            return zmcaux.ZAux_Direct_SetAccel(handle, axisID, (float)vel) == 0;
+        }
+
+        public bool SetLspeed(int axisID, double vel)
+        {
+            return zmcaux.ZAux_Direct_SetLspeed(handle, axisID, (float)vel) == 0;
+        }
+
+        public bool SetAccel(int axisID, double vel)
+        {
+            return zmcaux.ZAux_Direct_SetAccel(handle, axisID, (float)vel) == 0;
+        }
+
+        public bool SetDecel(int axisID, double vel)
+        {
+            return zmcaux.ZAux_Direct_SetDecel(handle, axisID, (float)vel) == 0;
         }
 
         public bool MoveRel(int axisID, double distance)

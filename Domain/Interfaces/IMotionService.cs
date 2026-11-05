@@ -42,13 +42,37 @@ namespace Domain.Interfaces
         public bool Disable(int axisID);
 
         /// <summary>
-        /// 设置轴速度
+        /// 设置轴移动速度
         /// </summary>
         /// <param name="axisID">轴ID</param>
         /// <param name="vel">速度</param>
         /// <param name="acc">加速度</param>
         /// <returns></returns>
-        public bool SetSpeed(int axisID, double vel, double acc);
+        public bool SetSpeed(int axisID, double vel);
+
+        /// <summary>
+        /// 设置轴起始速度
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="vel">起始速度</param>
+        /// <returns></returns>
+        public bool SetLspeed(int axisID, double vel);
+
+        /// <summary>
+        /// 设置轴加速度
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="vel">加速度</param>
+        /// <returns></returns>
+        public bool SetAccel(int axisID, double vel);
+
+        /// <summary>
+        /// 设置轴减速度
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="vel">减速度</param>
+        /// <returns></returns>
+        public bool SetDecel(int axisID, double vel);
 
         /// <summary>
         /// 相对运动
