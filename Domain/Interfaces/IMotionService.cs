@@ -89,6 +89,22 @@ namespace Domain.Interfaces
         public bool StopMove(int axisID);
 
         /// <summary>
+        /// 设置正向软限位
+        /// </summary>
+        /// <param name="axisID">轴号</param>
+        /// <param name="fvalue">限位设定值</param>
+        /// <returns></returns>
+        public bool SetSoftFsLimit(int axisID, float fvalue);
+
+        /// <summary>
+        /// 设置负向软限位
+        /// </summary>
+        /// <param name="axisID">轴号</param>
+        /// <param name="fvalue">限位设定值</param>
+        /// <returns></returns>
+        public bool SetSoftRsLimit(int axisID, float fvalue);
+
+        /// <summary>
         /// 读取IO输入口状态
         /// </summary>
         /// <param name="inPort">输入口</param>
@@ -111,5 +127,7 @@ namespace Domain.Interfaces
         /// <param name="value">状态</param>
         /// <returns></returns>
         public bool GetOut(int outPort, out uint value);
+
+        
     }
 }

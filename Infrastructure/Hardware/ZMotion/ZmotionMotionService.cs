@@ -48,7 +48,6 @@ namespace Infrastructure.Hardware.ZMotion
         {
             ip = _ip;
             configPath = _configPath;
-
         }
 
         public bool Init()
@@ -65,6 +64,15 @@ namespace Infrastructure.Hardware.ZMotion
             }
 
             var configs = GetConfigs();
+
+            for(int i = 0; i < configs.Count; i++)
+            {
+                var axis = configs[i];
+                SetSpeed(axis.AxisNum, axis.AccSpeed, axis.AccSpeed);
+                SetSoftFsLimit(axis.AxisNum, 600);
+                SetSoftRsLimit(axis.AxisNum, -600);
+            }
+            
             return true;
         }
 
@@ -142,6 +150,26 @@ namespace Infrastructure.Hardware.ZMotion
         {
             int ret = zmcaux.ZAux_Direct_Single_Cancel(handle, axisID, imode:3);
             if(ret != 0) // todo：记录错误码
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public bool SetSoftFsLimit(int axisID, float fValue)
+        {
+            int ret = zmcaux.ZAux_Direct_SetFsLimit(handle, axisID, fValue);
+            if (ret != 0) // todo：记录错误码
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public bool SetSoftRsLimit(int axisID, float fValue)
+        {
+            int ret = zmcaux.ZAux_Direct_SetRsLimit(handle, axisID, fValue);
+            if (ret != 0) // todo：记录错误码
             {
                 return false;
             }

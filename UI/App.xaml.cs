@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Configuration;
 using System.Data;
+using System.IO;
 using System.Windows;
 using UI.ViewModels;
 using WpfApp = System.Windows.Application;
@@ -41,8 +42,12 @@ namespace UI
             // 注册ViewModel
             services.AddSingleton<AxisControlViewModel>();
 
+            string ip = "127.0.0.1";
+            string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Configs", "AxisParameter.ini");
+            var motionService = new ZmotionMotionService(ip, configPath);
+
             // 注册服务
-            services.AddSingleton<IMotionService, ZmotionMotionService>();
+            services.AddSingleton<IMotionService>(motionService);
             services.AddSingleton<IManualOperationAppService, ManualOperationAppService>();
 
             return services.BuildServiceProvider();
