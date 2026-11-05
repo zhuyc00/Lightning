@@ -43,12 +43,9 @@ namespace UI
             services.AddSingleton<AxisControlViewModel>();
 
             string ip = "127.0.0.1";
-            string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Configs", "AxisParameter.ini");
+            string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Configs", "SystemFile", "AxisParameter.ini");
             var motionService = new ZmotionMotionService(ip, configPath);
             motionService.Init();
-
-
-
 
 
             // 注册服务
