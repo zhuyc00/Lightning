@@ -42,7 +42,7 @@ namespace UI
 
             // 注册ViewModel
             services.AddSingleton<AxisControlViewModel>();
-
+            services.AddSingleton<MachineStatusViewModel>();
 
             // 初始化轴
             string ip = "127.0.0.1";
