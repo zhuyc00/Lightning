@@ -112,6 +112,28 @@ namespace Infrastructure.Hardware.ZMotion
             throw new NotImplementedException();
         }
 
+        public bool IsEnable(int axisID, out bool isEnable)
+        {
+            int homeIn = 0;
+            int piValue = 0;
+            int iIdle = 0;
+            int bHomestatus = 0;
+            int busEnableStatus = 0;
+
+            isEnable = false;
+
+            int ret = zmcaux.ZAux_Direct_GetAxisStatus2(handle, axisID, homeIn, ref piValue, ref iIdle, ref bHomestatus, ref busEnableStatus);
+            if(busEnableStatus == 1)
+            {
+                isEnable = true;
+            }
+            if(ret != 0) // todo: 记录错误码
+            {
+                return false;
+            }
+            return true;
+        }
+
         public bool SetSpeed(int axisID, double vel)
         {
             return zmcaux.ZAux_Direct_SetAccel(handle, axisID, (float)vel) == 0;
@@ -182,6 +204,19 @@ namespace Infrastructure.Hardware.ZMotion
             return true;
         }
 
+        public bool GetPos(int axisID, out double pValue)
+        {
+            pValue = 0;
+            float pfValue = 0;
+            int ret = zmcaux.ZAux_Direct_GetMpos(handle, axisID, ref pfValue);
+            pValue = pfValue;
+            if(ret != 0) // todo：记录错误码
+            {
+                return false;
+            }
+            return true;
+        }
+
         public bool SetSoftFsLimit(int axisID, float fValue)
         {
             int ret = zmcaux.ZAux_Direct_SetFsLimit(handle, axisID, fValue);
@@ -200,6 +235,59 @@ namespace Infrastructure.Hardware.ZMotion
                 return false;
             }
             return true;
+        }
+
+        public bool GetSoftFsLimit(int axisID, out double pValue)
+        {
+            pValue = 0;
+            float pfValue = 0;
+            int ret = zmcaux.ZAux_Direct_GetFsLimit(handle, axisID, ref pfValue);
+            pValue = pfValue;
+            if (ret != 0) // todo：记录错误码
+            {
+                return false;
+            }
+            return true;
+
+        }
+
+        public bool GetSoftRsLimit(int axisID, out double pValue)
+        {
+            pValue = 0;
+            float pfValue = 0;
+            int ret = zmcaux.ZAux_Direct_GetRsLimit(handle, axisID, ref pfValue);
+            pValue = pfValue;
+            if (ret != 0) // todo：记录错误码
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public bool IsFsLimit(int axisID, out bool isFsLimit)
+        {
+            bool ret = true;
+            isFsLimit = false;
+            ret |= GetPos(axisID, out double posValue);
+            ret |= GetSoftFsLimit(axisID, out double limitValue);
+            if(Math.Abs(posValue) >= Math.Abs(limitValue))
+            {
+                isFsLimit = true;
+            }
+            return  ret;
+        }
+
+        public bool IsRsLimit(int axisID, out bool isRsLimit)
+        {
+            bool ret = true;
+            isRsLimit = false;
+            ret |= GetPos(axisID, out double posValue);
+            ret |= GetSoftFsLimit(axisID, out double limitValue);
+            if (Math.Abs(posValue) >= Math.Abs(limitValue))
+            {
+                isRsLimit = true;
+            }
+            return ret;
         }
 
         public bool GetIn(int inPort, out uint value)

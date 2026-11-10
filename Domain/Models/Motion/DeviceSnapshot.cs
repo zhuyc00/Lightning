@@ -6,15 +6,57 @@ using System.Threading.Tasks;
 
 namespace Domain.Models.Motion
 {
-    public class IoSnapshot
+    public record AxisSnapshot
+    {
+        int AxisID;
+        bool IsEnabled;
+        double Position;
+        bool IsFsLimit;
+        bool IsRsLimit;
+
+        public AxisSnapshot(int axis, double pos, bool isEnable, bool fsLimit, bool rsLimit)
+        {
+            AxisID = axis;
+            IsEnabled = isEnable;
+            Position = pos;
+            IsFsLimit = fsLimit;
+            IsRsLimit = rsLimit;
+        }
+    }
+
+    public record IoSnapshot
     {
         // 左吹气IO状态
-        public bool BlowL;
+        bool BlowL;
         // 右吹气IO状态
-        public bool BlowR;
+        bool BlowR;
         // 抽尘IO状态
-        public bool Pump;
+        bool Pump;
         // 真空IO状态
-        public bool Vacuum;
+        bool Vacuum;
+
+        public IoSnapshot(uint blowL, uint blowR, uint pump, uint vacuum)
+        {
+            BlowL = blowL == 1 ? true : false;
+            BlowR = blowR == 1 ? true : false;
+            Pump = pump == 1 ? true : false;
+            Vacuum = vacuum == 1 ? true : false;
+        }
+    }
+
+    public record DeviceSnapshot
+    {
+        bool IsConnected;
+        Dictionary<int, AxisSnapshot> AxisStatus;
+        IoSnapshot Io;
+        DateTime Timestamp;
+
+        public DeviceSnapshot(bool isConnected, Dictionary<int, AxisSnapshot> axisStatus, IoSnapshot io, DateTime timestamp)
+        {
+            IsConnected = isConnected;
+            AxisStatus = axisStatus;
+            Io = io;
+            Timestamp = timestamp;
+        }
     }
 }

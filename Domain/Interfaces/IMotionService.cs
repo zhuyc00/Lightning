@@ -30,6 +30,14 @@ namespace Domain.Interfaces
         public bool Disable(int axisID);
 
         /// <summary>
+        /// 获取轴使能状态
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="isEnable">使能状态</param>
+        /// <returns></returns>
+        public bool IsEnable(int axisID, out bool isEnable);
+
+        /// <summary>
         /// 设置轴移动速度
         /// </summary>
         /// <param name="axisID">轴ID</param>
@@ -96,14 +104,23 @@ namespace Domain.Interfaces
         /// <summary>
         /// 停止轴的动作
         /// </summary>
-        /// <param name="axisID">轴号</param>
+        /// <param name="axisID">轴ID</param>
         /// <returns></returns>
         public bool StopMove(int axisID);
 
         /// <summary>
+        /// 获取轴实际位置
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="pValue">位置</param>
+        /// <returns></returns>
+        public bool GetPos(int axisID, out double pValue);
+
+
+        /// <summary>
         /// 设置正向软限位
         /// </summary>
-        /// <param name="axisID">轴号</param>
+        /// <param name="axisID">轴ID</param>
         /// <param name="fvalue">限位设定值</param>
         /// <returns></returns>
         public bool SetSoftFsLimit(int axisID, float fvalue);
@@ -111,10 +128,42 @@ namespace Domain.Interfaces
         /// <summary>
         /// 设置负向软限位
         /// </summary>
-        /// <param name="axisID">轴号</param>
+        /// <param name="axisID">轴ID</param>
         /// <param name="fvalue">限位设定值</param>
         /// <returns></returns>
         public bool SetSoftRsLimit(int axisID, float fvalue);
+
+        /// <summary>
+        /// 获取正向软限位
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="pValue"></param>
+        /// <returns></returns>
+        public bool GetSoftFsLimit(int axisID, out double pValue);
+
+        /// <summary>
+        /// 获取负向软限位
+        /// </summary>
+        /// <param name="axisID"></param>
+        /// <param name="pValue"></param>
+        /// <returns></returns>
+        public bool GetSoftRsLimit(int axisID, out double pValue);
+
+        /// <summary>
+        /// 是否超正限位
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="isRightLimit"></param>
+        /// <returns></returns>
+        public bool IsFsLimit(int axisID, out bool isFsLimit);
+
+        /// <summary>
+        /// 是否超负限位
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="isLeftLimit"></param>
+        /// <returns></returns>
+        public bool IsRsLimit(int axisID,  out bool isRsLimit);
 
         /// <summary>
         /// 读取IO输入口状态
