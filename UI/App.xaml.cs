@@ -55,6 +55,8 @@ namespace UI
             services.AddSingleton<IMotionService>(motionService);
             services.AddSingleton<IManualOperationAppService, ManualOperationAppService>();
             services.AddTransient<IIniConfigService, IniConfigService>();
+            services.AddSingleton<IHostedService, ZmotionConnectionMonitor>();
+            services.AddSingleton<IDeviceStateService, DeviceStateService>();
 
             return services.BuildServiceProvider();
         }

@@ -16,18 +16,30 @@ namespace Application.Services
         private readonly IMotionService motionService;
 
         private CancellationTokenSource cts;
+
+        private PeriodicTimer timer;
+
         
+        private DeviceSnapshot current = null;
+
+        public DeviceSnapshot Current => current;
+
+        public event EventHandler<DeviceSnapshot> SnapshotUpdated;
 
         public void Start()
         {
-            
-
-
+            cts = new CancellationTokenSource();
+            PollLoop(cts.Token);
         }
 
-        public void MonitorConnection()
+        public async void PollLoop(CancellationToken ct)
         {
-
+            timer = new PeriodicTimer(TimeSpan.FromMilliseconds(200));
+            while(await timer.WaitForNextTickAsync(ct))
+            {
+                current = GetDeviceSnapshot();
+                SnapshotUpdated.Invoke(this, current);
+            }
         }
 
         public DeviceSnapshot GetDeviceSnapshot()
@@ -60,7 +72,5 @@ namespace Application.Services
 
             return new DeviceSnapshot(true, axes, io, DateTime.Now);
         }
-
-        
     }
 }

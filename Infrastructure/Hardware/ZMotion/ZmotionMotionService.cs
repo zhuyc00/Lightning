@@ -30,6 +30,8 @@ namespace Infrastructure.Hardware.ZMotion
 
         private readonly uint uims = 100;
 
+        
+
         /// <summary>
         /// 配置文件路径
         /// </summary>
@@ -41,6 +43,19 @@ namespace Infrastructure.Hardware.ZMotion
         /// 是否初始化
         /// </summary>
         public bool IsInitialized { get; private set; }
+
+        private bool isConnected;
+        public bool IsConnected
+        {
+            get 
+            { 
+                return isConnected;
+            }
+            set 
+            { 
+                isConnected = value; 
+            }
+        }
 
         public ZmotionMotionService(string _ip, string _configPath, IIniConfigService _iniConfigService)
         {

@@ -8,11 +8,11 @@ namespace Domain.Models.Motion
 {
     public record AxisSnapshot
     {
-        int AxisID;
-        bool IsEnabled;
-        double Position;
-        bool IsFsLimit;
-        bool IsRsLimit;
+        public int AxisID;
+        public bool IsEnabled;
+        public double Position;
+        public bool IsFsLimit;
+        public bool IsRsLimit;
 
         public AxisSnapshot(int axis, double pos, bool isEnable, bool fsLimit, bool rsLimit)
         {
@@ -46,10 +46,10 @@ namespace Domain.Models.Motion
 
     public record DeviceSnapshot
     {
-        bool IsConnected;
-        Dictionary<int, AxisSnapshot> AxisStatus;
-        IoSnapshot Io;
-        DateTime Timestamp;
+        public bool IsConnected;
+        public Dictionary<int, AxisSnapshot> AxisStatus;
+        public IoSnapshot Io;
+        public DateTime Timestamp;
 
         public DeviceSnapshot(bool isConnected, Dictionary<int, AxisSnapshot> axisStatus, IoSnapshot io, DateTime timestamp)
         {

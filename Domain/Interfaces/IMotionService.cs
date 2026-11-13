@@ -10,6 +10,10 @@ namespace Domain.Interfaces
     public interface IMotionService
     {
         /// <summary>
+        /// 是否链接控制器
+        /// </summary>
+        public bool IsConnected { get; set; }
+        /// <summary>
         /// 初始化
         /// </summary>
         /// <returns></returns>
