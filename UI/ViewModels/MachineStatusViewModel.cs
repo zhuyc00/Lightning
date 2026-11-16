@@ -1,5 +1,7 @@
 ﻿using Application.Interfaces;
+using Application.Messages;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
 using Domain.Models.Motion;
 using System;
 using System.Collections.Generic;
@@ -9,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace UI.ViewModels
 {
-    public partial class MachineStatusViewModel:ViewModelBase
+    public partial class MachineStatusViewModel:ViewModelBase, IRecipient<RefreshDeviceStateMessage>
     {
         [ObservableProperty]
         private double posX;
@@ -25,20 +27,22 @@ namespace UI.ViewModels
 
         private readonly IDeviceStateService deviceStateService;
 
-        public MachineStatusViewModel(IDeviceStateService _deviceStateService)
+        private IMessenger messenger;
+
+        public MachineStatusViewModel(IDeviceStateService _deviceStateService, IMessenger _messenger)
         {
             posX = 1;
             posY = 2;
             posZL = 3;
             posZR = 4;
             deviceStateService = _deviceStateService;
-            deviceStateService.SnapshotUpdated += UpdateState;
+            messenger = _messenger;
         }
 
         /// <summary>
         /// 更新状态
         /// </summary>
-        public void UpdateState(Object sender, DeviceSnapshot deviceSnapshot)
+        public void UpdateState(DeviceSnapshot deviceSnapshot)
         {
             foreach(KeyValuePair<int, AxisSnapshot> kvp in deviceSnapshot.AxisStatus)
             {
@@ -58,6 +62,11 @@ namespace UI.ViewModels
                         break;
                 }
             }
+        }
+
+        public void Receive(RefreshDeviceStateMessage message)
+        {
+            UpdateState(deviceStateService.Current);
         }
     }
 }

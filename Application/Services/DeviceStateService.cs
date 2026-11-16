@@ -1,4 +1,6 @@
 ﻿using Application.Interfaces;
+using Application.Messages;
+using CommunityToolkit.Mvvm.Messaging;
 using Domain.Interfaces;
 using Domain.Models.Motion;
 using System;
@@ -19,12 +21,16 @@ namespace Application.Services
 
         private PeriodicTimer timer;
 
-        
         private DeviceSnapshot current = null;
 
         public DeviceSnapshot Current => current;
 
-        public event EventHandler<DeviceSnapshot> SnapshotUpdated;
+        private IMessenger messenger;
+
+        public DeviceStateService(IMessenger _messenger)
+        {
+            messenger = _messenger;
+        }
 
         public void Start()
         {
@@ -38,7 +44,7 @@ namespace Application.Services
             while(await timer.WaitForNextTickAsync(ct))
             {
                 current = GetDeviceSnapshot();
-                SnapshotUpdated.Invoke(this, current);
+                messenger.Send(new RefreshDeviceStateMessage());
             }
         }
 

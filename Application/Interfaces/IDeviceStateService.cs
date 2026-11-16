@@ -14,7 +14,6 @@ namespace Application.Interfaces
         /// </summary>
         public DeviceSnapshot Current { get; }
 
-        public event EventHandler<DeviceSnapshot> SnapshotUpdated;
         /// <summary>
         /// 轮询设备状态
         /// </summary>

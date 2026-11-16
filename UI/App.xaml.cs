@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces;
 using Application.Services;
+using CommunityToolkit.Mvvm.Messaging;
 using Domain.Interfaces;
 using Infrastructure.Configuration.Ini;
 using Infrastructure.Hardware.ZMotion;
@@ -57,6 +58,9 @@ namespace UI
             services.AddTransient<IIniConfigService, IniConfigService>();
             services.AddSingleton<IHostedService, ZmotionConnectionMonitor>();
             services.AddSingleton<IDeviceStateService, DeviceStateService>();
+
+            // 注册Messenger
+            services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 
             return services.BuildServiceProvider();
         }
