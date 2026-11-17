@@ -72,10 +72,12 @@ namespace Infrastructure.Hardware.ZMotion
             }
 
             // 与控制器建立链接失败
-            if (OpenConnect(connectType, ip, uims) == false)
-            {
-                return false;
-            }
+            //if (OpenConnect(connectType, ip, uims) == false)
+            //{
+            //    return false;
+            //}
+            IsInitialized = true;
+            return true;
 
             iniConfigService.SetPath(configPath);
 

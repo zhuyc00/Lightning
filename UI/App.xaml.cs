@@ -55,6 +55,11 @@ namespace UI
             var motionService = new ZmotionMotionService(ip, configPath, iniConfigService);
             motionService.Init();
 
+            // 运动控制器重连服务
+            var zmotionConnectionMonitorService = new ZmotionConnectionMonitorService(motionService);
+            zmotionConnectionMonitorService.Start();
+
+            // 设备状态监控服务
             var deviceStateService = new DeviceStateService(WeakReferenceMessenger.Default);
             deviceStateService.Start();
 
