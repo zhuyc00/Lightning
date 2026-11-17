@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace UI.ViewModels
 {
-    public class ViewModelBase: ObservableObject
+    public class ViewModelBase: ObservableRecipient
     {
 
     }

@@ -41,6 +41,9 @@ namespace UI
         {
             var services = new ServiceCollection();
 
+            // 注册Messenger
+            services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
+
             // 注册ViewModel
             services.AddSingleton<AxisControlViewModel>();
             services.AddSingleton<MachineStatusViewModel>();
@@ -48,19 +51,21 @@ namespace UI
             // 初始化轴
             string ip = "127.0.0.1";
             string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Configs", "SystemFile", "AxisParameter.ini");
-            var IniConfigService = new IniConfigService();
-            var motionService = new ZmotionMotionService(ip, configPath, IniConfigService);
+            var iniConfigService = new IniConfigService();
+            var motionService = new ZmotionMotionService(ip, configPath, iniConfigService);
             motionService.Init();
+
+            var deviceStateService = new DeviceStateService(WeakReferenceMessenger.Default);
+            deviceStateService.Start();
 
             // 注册服务
             services.AddSingleton<IMotionService>(motionService);
             services.AddSingleton<IManualOperationAppService, ManualOperationAppService>();
             services.AddTransient<IIniConfigService, IniConfigService>();
-            services.AddSingleton<IHostedService, ZmotionConnectionMonitor>();
-            services.AddSingleton<IDeviceStateService, DeviceStateService>();
+            services.AddSingleton<IHostedService, ZmotionConnectionMonitorService>();
+            services.AddSingleton<IDeviceStateService>(deviceStateService);
 
-            // 注册Messenger
-            services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
+            
 
             return services.BuildServiceProvider();
         }

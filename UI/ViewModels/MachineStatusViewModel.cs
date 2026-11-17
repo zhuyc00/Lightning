@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace UI.ViewModels
 {
-    public partial class MachineStatusViewModel:ViewModelBase, IRecipient<RefreshDeviceStateMessage>
+    public partial class MachineStatusViewModel:ViewModelBase,IRecipient<RefreshDeviceStateMessage>
     {
         [ObservableProperty]
         private double posX;
@@ -27,16 +27,16 @@ namespace UI.ViewModels
 
         private readonly IDeviceStateService deviceStateService;
 
-        private IMessenger messenger;
-
-        public MachineStatusViewModel(IDeviceStateService _deviceStateService, IMessenger _messenger)
+        public MachineStatusViewModel(IMessenger messenger, IDeviceStateService _deviceStateService)
         {
-            posX = 1;
-            posY = 2;
-            posZL = 3;
-            posZR = 4;
+            // 注册为消息的接收者
+            IsActive = true;
+
+            PosX = 1;
+            PosY = 2;
+            PosZL = 3;
+            PosZR = 4;
             deviceStateService = _deviceStateService;
-            messenger = _messenger;
         }
 
         /// <summary>
@@ -49,16 +49,16 @@ namespace UI.ViewModels
                 switch (kvp.Key)
                 {
                     case 0:
-                        posX = kvp.Value.Position;
+                        PosX = kvp.Value.Position;
                         break;
                     case 1:
-                        posY = kvp.Value.Position;
+                        PosY = kvp.Value.Position;
                         break;
                     case 2:
-                        posZL = kvp.Value.Position;
+                        PosZL = kvp.Value.Position;
                         break;
                     case 3:
-                        posZR = kvp.Value.Position;
+                        PosZR = kvp.Value.Position;
                         break;
                 }
             }

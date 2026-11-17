@@ -7,12 +7,12 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Hardware.ZMotion
 {
-    public class ZmotionConnectionMonitor : IHostedService
+    public class ZmotionConnectionMonitorService : IHostedService
     {
         private readonly IMotionService motionService;
 
         private CancellationTokenSource cts;
-        public ZmotionConnectionMonitor(IMotionService _motionService)
+        public ZmotionConnectionMonitorService(IMotionService _motionService)
         {
             motionService = _motionService;
         }
