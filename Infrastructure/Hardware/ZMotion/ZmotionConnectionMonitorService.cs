@@ -29,6 +29,7 @@ namespace Infrastructure.Hardware.ZMotion
                 if (motionService.IsConnected == false)
                 {
                     bool result = motionService.Init();
+                    motionService.IsConnected = result;
                 }
                 await Task.Delay(2000);
             }

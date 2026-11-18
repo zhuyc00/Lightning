@@ -60,7 +60,7 @@ namespace UI
             zmotionConnectionMonitorService.Start();
 
             // 设备状态监控服务
-            var deviceStateService = new DeviceStateService(WeakReferenceMessenger.Default);
+            var deviceStateService = new DeviceStateService(WeakReferenceMessenger.Default, motionService);
             deviceStateService.Start();
 
             // 注册服务

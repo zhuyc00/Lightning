@@ -27,9 +27,10 @@ namespace Application.Services
 
         private IMessenger messenger;
 
-        public DeviceStateService(IMessenger _messenger)
+        public DeviceStateService(IMessenger _messenger, IMotionService _motionService)
         {
             messenger = _messenger;
+            motionService = _motionService;
             axiss = new List<int>()
             {
                 0,
@@ -61,14 +62,14 @@ namespace Application.Services
             Random rand = new Random();
             foreach (var axis in axiss)
             {
-                //motionService.GetPos(axis, out double pos);
-                //motionService.IsEnable(axis, out bool isEnable);
-                //motionService.IsFsLimit(axis, out bool fsLimit);
-                //motionService.IsRsLimit(axis, out bool rsLimit);
-                double pos = rand.NextDouble() * 10;
-                bool isEnable = true;
-                bool fsLimit = false;
-                bool rsLimit = false;
+                motionService.GetPos(axis, out double pos);
+                motionService.IsEnable(axis, out bool isEnable);
+                motionService.IsFsLimit(axis, out bool fsLimit);
+                motionService.IsRsLimit(axis, out bool rsLimit);
+                //double pos = rand.NextDouble() * 10;
+                //bool isEnable = true;
+                //bool fsLimit = false;
+                //bool rsLimit = false;
                 axes[axis] = new AxisSnapshot(
                     axis,
                     pos,
@@ -77,14 +78,14 @@ namespace Application.Services
                     rsLimit);
             }
 
-            //motionService.GetOut(0, out uint blowL);
-            //motionService.GetOut(1, out uint blowR);
-            //motionService.GetOut(2, out uint pump);
-            //motionService.GetOut(3, out uint vacuum);
-            uint blowL = 1;
-            uint blowR = 1;
-            uint pump = 1;
-            uint vacuum = 1;
+            motionService.GetOut(0, out uint blowL);
+            motionService.GetOut(1, out uint blowR);
+            motionService.GetOut(2, out uint pump);
+            motionService.GetOut(3, out uint vacuum);
+            //uint blowL = 1;
+            //uint blowR = 1;
+            //uint pump = 1;
+            //uint vacuum = 1;
 
             var io = new IoSnapshot(
                 blowL,
