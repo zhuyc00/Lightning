@@ -281,7 +281,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
+        <SolidColorBrush x:Key="Button.Static.Background" Color="#d7e4f2"/>
         <SolidColorBrush x:Key="Button.Static.Border" Color="#fdfdfd"/>
         <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FFBEE6FD"/>
         <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF3C7FB1"/>
@@ -310,7 +310,6 @@
                                 <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.MouseOver.Background}"/>
                                 <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.MouseOver.Border}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="true">
@@ -476,16 +475,56 @@
                             <ColumnDefinition Width="1*"/>
                         </Grid.ColumnDefinitions>
 
-                        <Button Grid.Column="0" Style="{StaticResource RoundedButtonStyle}" Command="{Binding SwitchBlowLCommand}" Background="#d7e4f2" Width="40" Height="38">
+                        <Button Grid.Column="0" Command="{Binding SwitchBlowLCommand}" Width="40" Height="38">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+                                    <Setter Property="Background" Value="#d7e4f2"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsBlowLOn}" Value="True">
+                                            <Setter Property="Background" Value="#00ff00"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <Image Source="/Resources/BlowL.png"/>
                         </Button>
-                        <Button Grid.Column="1" Style="{StaticResource RoundedButtonStyle}" Command="{Binding SwitchBlowRCommand}" Background="#d7e4f2" Width="40" Height="38">
+                        <Button Grid.Column="1" Command="{Binding SwitchBlowRCommand}" Width="40" Height="38">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+                                    <Setter Property="Background" Value="#d7e4f2"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsBlowROn}" Value="True">
+                                            <Setter Property="Background" Value="#00ff00"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <Image Source="/Resources/BlowR.png"/>
                         </Button>
-                        <Button Grid.Column="2" Style="{StaticResource RoundedButtonStyle}" Command="{Binding SwitchPumpCommand}" Background="#d7e4f2" Width="40" Height="38">
+                        <Button Grid.Column="2" Command="{Binding SwitchPumpCommand}" Width="40" Height="38">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+                                    <Setter Property="Background" Value="#d7e4f2"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPumpOn}" Value="True">
+                                            <Setter Property="Background" Value="#00ff00"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <Image Source="/Resources/Pump.png"/>
                         </Button>
-                        <Button Grid.Column="3" Style="{StaticResource RoundedButtonStyle}" Command="{Binding SwitchVacuumCommand}" Background="#d7e4f2" Width="40" Height="38">
+                        <Button Grid.Column="3" Command="{Binding SwitchVacuumCommand}" Width="40" Height="38">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+                                    <Setter Property="Background" Value="#d7e4f2"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsVacuumOn}" Value="True">
+                                            <Setter Property="Background" Value="#00ff00"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <Image Source="/Resources/Vacuum.png"/>
                         </Button>
                     </Grid>

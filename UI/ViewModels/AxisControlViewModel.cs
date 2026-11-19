@@ -18,6 +18,18 @@ namespace UI.ViewModels
         [ObservableProperty]
         private double relativeDistance;
 
+        [ObservableProperty]
+        private bool isVacuumOn;
+
+        [ObservableProperty]
+        private bool isPumpOn;
+
+        [ObservableProperty]
+        private bool isBlowROn;
+
+        [ObservableProperty]
+        private bool isBlowLOn;
+
         public AxisControlViewModel()
         {
 
@@ -357,7 +369,16 @@ namespace UI.ViewModels
             try
             {
                 uint status = 1;
-                if(manualOperationAppService.SwitchVacuum(status) == false)
+                if (IsVacuumOn == true)
+                {
+                    status = 0;
+                }
+                
+                if (manualOperationAppService.SwitchVacuum(status) == true)
+                {
+                    IsVacuumOn = !IsVacuumOn;
+                }
+                else
                 {
                     MessageBox.Show("切换真空状态失败!");
                 }
@@ -365,6 +386,7 @@ namespace UI.ViewModels
             catch(Exception ex)
             {
                 MessageBox.Show("切换真空状态出现异常！");
+                
             }
         }
 
@@ -377,7 +399,16 @@ namespace UI.ViewModels
             try
             {
                 uint status = 1;
-                if(manualOperationAppService.SwitchPump(status) == false)
+                if (IsPumpOn)
+                {
+                    status = 0;
+                }
+
+                if(manualOperationAppService.SwitchPump(status) == true)
+                {
+                    IsPumpOn = !IsPumpOn;
+                }
+                else
                 {
                     MessageBox.Show("切换抽尘状态失败！");
                 }
@@ -397,12 +428,21 @@ namespace UI.ViewModels
             try
             {
                 uint status = 1;
-                if (manualOperationAppService.SwitchBlowR(status) == false)
+                if (IsBlowROn)
+                {
+                    status = 0;
+                }
+
+                if (manualOperationAppService.SwitchBlowR(status) == true)
+                {
+                    IsBlowROn = !IsBlowROn;
+                }
+                else
                 {
                     MessageBox.Show("切换R吹气状态失败！");
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show("切换R吹气状态出现异常！");
             }
@@ -417,12 +457,21 @@ namespace UI.ViewModels
             try
             {
                 uint status = 1;
-                if(manualOperationAppService.SwitchBlowL(status) == false)
+                if (IsBlowLOn)
+                {
+                    status = 0;
+                }
+
+                if (manualOperationAppService.SwitchBlowL(status) == true)
+                {
+                    IsBlowLOn = !IsBlowLOn;
+                }
+                else
                 {
                     MessageBox.Show("切换L吹气状态失败！");
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show("切换L吹气状态出现异常！");
             }

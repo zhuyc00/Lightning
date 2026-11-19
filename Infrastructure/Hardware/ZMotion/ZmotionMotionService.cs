@@ -334,7 +334,5 @@ namespace Infrastructure.Hardware.ZMotion
             }
             return true;
         }
-
-        
     }
 }
