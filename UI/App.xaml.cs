@@ -71,7 +71,6 @@ namespace UI
             services.AddSingleton<IDeviceStateService>(deviceStateService);
 
             
-
             return services.BuildServiceProvider();
         }
 
