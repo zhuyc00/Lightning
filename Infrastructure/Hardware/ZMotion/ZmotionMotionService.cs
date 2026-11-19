@@ -30,8 +30,6 @@ namespace Infrastructure.Hardware.ZMotion
 
         private readonly uint uims = 100;
 
-        
-
         /// <summary>
         /// 配置文件路径
         /// </summary>
@@ -318,7 +316,6 @@ namespace Infrastructure.Hardware.ZMotion
 
         public bool SetOut(int outPort, uint value)
         {
-            value = 0;
             int ret = zmcaux.ZAux_Direct_SetOp(handle, outPort, value);
             if (ret != 0) // todo: 记录错误码
             {
