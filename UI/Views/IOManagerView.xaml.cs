@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Extensions.DependencyInjection;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -24,7 +25,7 @@ namespace UI.Views
         public IOManagerView()
         {
             InitializeComponent();
-            this.DataContext = new IOManagerViewModel();
+            this.DataContext = App.Current.Services.GetService<IOManagerViewModel>();
         }
     }
 }

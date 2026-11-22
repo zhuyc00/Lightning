@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Domain.Models.Io;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,21 +27,11 @@ namespace Domain.Models.Motion
 
     public record IoSnapshot
     {
-        // 左吹气IO状态
-        bool BlowL;
-        // 右吹气IO状态
-        bool BlowR;
-        // 抽尘IO状态
-        bool Pump;
-        // 真空IO状态
-        bool Vacuum;
+        public List<IoState> States;
 
-        public IoSnapshot(uint blowL, uint blowR, uint pump, uint vacuum)
+        public IoSnapshot(List<IoState> states)
         {
-            BlowL = blowL == 1 ? true : false;
-            BlowR = blowR == 1 ? true : false;
-            Pump = pump == 1 ? true : false;
-            Vacuum = vacuum == 1 ? true : false;
+            States = states;
         }
     }
 
@@ -57,6 +48,23 @@ namespace Domain.Models.Motion
             AxisStatus = axisStatus;
             Io = io;
             Timestamp = timestamp;
+        }
+    }
+
+    public record IoState
+    {
+        public int Number;
+        public string Name;
+        public IoType Type;
+        public bool IsOn;
+        
+
+        public IoState(int number, string name, IoType type, bool isOn)
+        {
+            Number = number;
+            Name = name;
+            Type = type;
+            IsOn = isOn;
         }
     }
 }

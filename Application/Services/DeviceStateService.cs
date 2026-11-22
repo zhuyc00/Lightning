@@ -2,6 +2,7 @@
 using Application.Messages;
 using CommunityToolkit.Mvvm.Messaging;
 using Domain.Interfaces;
+using Domain.Models.Io;
 using Domain.Models.Motion;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,11 @@ namespace Application.Services
     {
         private readonly List<int> axiss;
 
+        private readonly List<IoInfo> ioInfos;
+
         private readonly IMotionService motionService;
+
+        private readonly IIoLookupService ioLookupService;
 
         private CancellationTokenSource cts;
 
@@ -27,10 +32,12 @@ namespace Application.Services
 
         private IMessenger messenger;
 
-        public DeviceStateService(IMessenger _messenger, IMotionService _motionService)
+        public DeviceStateService(IMessenger _messenger, IMotionService _motionService, IIoLookupService _ioLookupService)
         {
             messenger = _messenger;
             motionService = _motionService;
+            ioLookupService = _ioLookupService;
+            ioInfos = ioLookupService.GetAll().ToList();
             axiss = new List<int>()
             {
                 0,
@@ -48,9 +55,11 @@ namespace Application.Services
 
         public async void PollLoop(CancellationToken ct)
         {
+            Console.WriteLine($"PollLoop 进入线程: {Thread.CurrentThread.ManagedThreadId}, ");
             timer = new PeriodicTimer(TimeSpan.FromMilliseconds(1000));
             while(await timer.WaitForNextTickAsync(ct))
             {
+                Console.WriteLine($"续体线程: {Thread.CurrentThread.ManagedThreadId}, ");
                 current = GetDeviceSnapshot();
                 messenger.Send(new RefreshDeviceStateMessage());
             }
@@ -66,10 +75,7 @@ namespace Application.Services
                 motionService.IsEnable(axis, out bool isEnable);
                 motionService.IsFsLimit(axis, out bool fsLimit);
                 motionService.IsRsLimit(axis, out bool rsLimit);
-                //double pos = rand.NextDouble() * 10;
-                //bool isEnable = true;
-                //bool fsLimit = false;
-                //bool rsLimit = false;
+                
                 axes[axis] = new AxisSnapshot(
                     axis,
                     pos,
@@ -78,20 +84,15 @@ namespace Application.Services
                     rsLimit);
             }
 
-            motionService.GetOut(0, out uint blowL);
-            motionService.GetOut(1, out uint blowR);
-            motionService.GetOut(2, out uint pump);
-            motionService.GetOut(3, out uint vacuum);
-            //uint blowL = 1;
-            //uint blowR = 1;
-            //uint pump = 1;
-            //uint vacuum = 1;
+            var states = new List<IoState>(ioInfos.Count);
+            foreach(var ioInfo in ioInfos)
+            {
+                motionService.GetOut(0, out uint ioStatu);
+                bool isOn = ioStatu == 1 ? true : false;
+                states.Add(new IoState(ioInfo.Number, ioInfo.Name, ioInfo.Type, isOn)); 
+            }
 
-            var io = new IoSnapshot(
-                blowL,
-                blowR,
-                pump,
-                vacuum);
+            var io = new IoSnapshot(states);
 
             return new DeviceSnapshot(true, axes, io, DateTime.Now);
         }

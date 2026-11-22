@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -80,7 +81,7 @@ namespace UI.ViewModels
                     }
                 case PageType.IOManager:
                     {
-                        CurrentViewModel = new IOManagerViewModel();
+                        CurrentViewModel = App.Current.Services.GetService<IOManagerViewModel>();
                         break;
                     }
                 case PageType.SystemSettings:

@@ -3,6 +3,7 @@ using Application.Services;
 using CommunityToolkit.Mvvm.Messaging;
 using Domain.Interfaces;
 using Infrastructure.Configuration.Ini;
+using Infrastructure.Configuration.Json;
 using Infrastructure.Hardware.ZMotion;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -47,6 +48,7 @@ namespace UI
             // 注册ViewModel
             services.AddSingleton<AxisControlViewModel>();
             services.AddSingleton<MachineStatusViewModel>();
+            services.AddSingleton<IOManagerViewModel>();
 
             // 初始化轴
             string ip = "127.0.0.1";
@@ -59,18 +61,24 @@ namespace UI
             var zmotionConnectionMonitorService = new ZmotionConnectionMonitorService(motionService);
             zmotionConnectionMonitorService.Start();
 
+
             // 设备状态监控服务
-            var deviceStateService = new DeviceStateService(WeakReferenceMessenger.Default, motionService);
+            var jsonConfigService = new JsonConfigService();
+            var ioLookupService = new IoLookupService(jsonConfigService);
+            var deviceStateService = new DeviceStateService(WeakReferenceMessenger.Default, motionService, ioLookupService);
             deviceStateService.Start();
 
             // 注册服务
             services.AddSingleton<IMotionService>(motionService);
             services.AddSingleton<IManualOperationAppService, ManualOperationAppService>();
-            services.AddTransient<IIniConfigService, IniConfigService>();
             services.AddSingleton<IHostedService, ZmotionConnectionMonitorService>();
             services.AddSingleton<IDeviceStateService>(deviceStateService);
+            services.AddSingleton<IIoLookupService, IoLookupService>();
 
-            
+            services.AddTransient<IIniConfigService, IniConfigService>();
+            services.AddTransient<IJsonConfigService, JsonConfigService>();
+
+
             return services.BuildServiceProvider();
         }
 

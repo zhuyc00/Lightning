@@ -15,12 +15,20 @@
         <!--第1列-->
         <DataGrid Grid.Column="0"
                   AutoGenerateColumns="True"
-                  ItemsSource="{Binding Io}">
-            
+                  ItemsSource="{Binding InputItems}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="IO__In"
+                                    IsReadOnly="True"
+                                    Binding="{Binding Number}">
+                    
+                </DataGridTextColumn>
+            </DataGrid.Columns>
         </DataGrid>
 
         <!--第2列-->
-        <DataGrid Grid.Column="1">
+        <DataGrid Grid.Column="1"
+                  AutoGenerateColumns="True"
+                  ItemsSource="{Binding OutPutItems}">
 
         </DataGrid>
     </Grid>
