@@ -11,10 +11,12 @@
   <ItemGroup>
     <None Remove="Resources\BlowL.png" />
     <None Remove="Resources\BlowR.png" />
+    <None Remove="Resources\greenCircle.png" />
     <None Remove="Resources\lightning.png" />
     <None Remove="Resources\pause.png" />
     <None Remove="Resources\play.png" />
     <None Remove="Resources\Pump.png" />
+    <None Remove="Resources\redCircle.png" />
     <None Remove="Resources\stop.png" />
     <None Remove="Resources\Vacuum.png" />
   </ItemGroup>
@@ -39,6 +41,9 @@
     <Resource Include="Resources\BlowR.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\greenCircle.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\lightning.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -50,6 +55,9 @@
     </Resource>
     <Resource Include="Resources\Pump.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\redCircle.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\stop.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

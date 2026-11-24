@@ -14,22 +14,148 @@
         
         <!--第1列-->
         <DataGrid Grid.Column="0"
-                  AutoGenerateColumns="True"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Top"
+                  Margin="0,50,0,0"
+                  HeadersVisibility="Column"
+                  Height="500"
+                  RowHeight="30"
+                  FontSize="12pt"
+                  AutoGenerateColumns="False"
+                  SelectionUnit="Cell"
+                  TextOptions.TextFormattingMode="Display"
+                  UseLayoutRounding="True"
+                  SnapsToDevicePixels="True"
+                  CanUserSortColumns="False"
+                  CanUserResizeColumns="False"
+                  CanUserReorderColumns="False"
                   ItemsSource="{Binding InputItems}">
+            <DataGrid.Resources>
+                <Style x:Key="CenteredTextBlockStyle" TargetType="{x:Type TextBlock}">
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.Resources>
+
+            <!-- 2. （可选）设置列头文字居中 -->
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
             <DataGrid.Columns>
                 <DataGridTextColumn Header="IO__In"
+                                    ElementStyle="{StaticResource CenteredTextBlockStyle}"
                                     IsReadOnly="True"
-                                    Binding="{Binding Number}">
-                    
-                </DataGridTextColumn>
+                                    Width="90"
+                                    Binding="{Binding Number}"/>
+
+                <DataGridTemplateColumn Width="36">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Width="24" Height="24" 
+                                   Stretch="Uniform"
+                                   HorizontalAlignment="Center" 
+                                   VerticalAlignment="Center">
+                                <Image.Style>
+                                    <Style TargetType="Image">
+                                        <!-- 默认情况（IsOn 为 False 或初始状态），显示红色 -->
+                                        <Setter Property="Source" Value="/Resources/redCircle.png"/>
+
+                                        <Style.Triggers>
+                                            <!-- 当 IsOn 绑定属性的值为 True 时，切换为绿色 -->
+                                            <DataTrigger Binding="{Binding IsOn}" Value="True">
+                                                <Setter Property="Source" Value="/Resources/greenCircle.png"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Image.Style>
+                            </Image>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
+                <DataGridTextColumn IsReadOnly="True"
+                                    ElementStyle="{StaticResource CenteredTextBlockStyle}"
+                                    FontFamily="KaiTi"
+                                    Binding="{Binding Name}"
+                                    Width="290"/>
+                
             </DataGrid.Columns>
         </DataGrid>
 
         <!--第2列-->
         <DataGrid Grid.Column="1"
-                  AutoGenerateColumns="True"
-                  ItemsSource="{Binding OutPutItems}">
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Top"
+                  Margin="0,50,0,0"
+                  HeadersVisibility="Column"
+                  Height="500"
+                  RowHeight="30"
+                  FontSize="12pt"
+                  AutoGenerateColumns="False"
+                  SelectionUnit="Cell"
+                  TextOptions.TextFormattingMode="Display"
+                  UseLayoutRounding="True"
+                  SnapsToDevicePixels="True"
+                  CanUserSortColumns="False"
+                  CanUserResizeColumns="False"
+                  CanUserReorderColumns="False"
+                  ItemsSource="{Binding OutputItems}">
+            <DataGrid.Resources>
+                <Style x:Key="CenteredTextBlockStyle" TargetType="{x:Type TextBlock}">
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.Resources>
+            
+            <!-- 2. （可选）设置列头文字居中 -->
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="IO__Out"
+                            ElementStyle="{StaticResource CenteredTextBlockStyle}"
+                            IsReadOnly="True"
+                            Width="90"
+                            Binding="{Binding Number}"/>
 
+                <DataGridTemplateColumn Width="36">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Width="24" Height="24" 
+                           Stretch="Uniform"
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center">
+                                <Image.Style>
+                                    <Style TargetType="Image">
+                                        <!-- 默认情况（IsOn 为 False 或初始状态），显示红色 -->
+                                        <Setter Property="Source" Value="/Resources/redCircle.png"/>
+
+                                        <Style.Triggers>
+                                            <!-- 当 IsOn 绑定属性的值为 True 时，切换为绿色 -->
+                                            <DataTrigger Binding="{Binding IsOn}" Value="True">
+                                                <Setter Property="Source" Value="/Resources/greenCircle.png"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Image.Style>
+                            </Image>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn IsReadOnly="True"
+                            ElementStyle="{StaticResource CenteredTextBlockStyle}"
+                            FontFamily="KaiTi"
+                            Binding="{Binding Name}"
+                            Width="290"/>
+
+            </DataGrid.Columns>
         </DataGrid>
     </Grid>
 </UserControl>
