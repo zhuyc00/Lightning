@@ -23,7 +23,7 @@ namespace Application.Services
 
             all = jsonConfigService.Read<List<IoInfo>>(path);
             byNumber = all.ToDictionary(x => x.Number);
-            byName = all.ToDictionary(x => x.Name);
+            byName = null;
         }
 
 

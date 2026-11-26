@@ -55,11 +55,9 @@ namespace Application.Services
 
         public async void PollLoop(CancellationToken ct)
         {
-            Console.WriteLine($"PollLoop 进入线程: {Thread.CurrentThread.ManagedThreadId}, ");
             timer = new PeriodicTimer(TimeSpan.FromMilliseconds(1000));
             while(await timer.WaitForNextTickAsync(ct))
             {
-                Console.WriteLine($"续体线程: {Thread.CurrentThread.ManagedThreadId}, ");
                 current = GetDeviceSnapshot();
                 messenger.Send(new RefreshDeviceStateMessage());
             }
@@ -87,13 +85,21 @@ namespace Application.Services
             var states = new List<IoState>(ioInfos.Count);
             foreach(var ioInfo in ioInfos)
             {
-                motionService.GetOut(0, out uint ioStatu);
+                uint ioStatu;
+                if (ioInfo.Type == IoType.Input)
+                {
+                    motionService.GetIn(ioInfo.Number, out ioStatu);
+                }
+                else
+                {
+                    motionService.GetOut(ioInfo.Number, out ioStatu);
+                }
+
                 bool isOn = ioStatu == 1 ? true : false;
-                states.Add(new IoState(ioInfo.Number, ioInfo.Name, ioInfo.Type, isOn)); 
+                states.Add(new IoState(ioInfo.Number, ioInfo.Name, ioInfo.Type, isOn));
             }
 
             var io = new IoSnapshot(states);
-
             return new DeviceSnapshot(true, axes, io, DateTime.Now);
         }
     }
