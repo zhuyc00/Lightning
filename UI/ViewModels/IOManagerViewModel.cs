@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces;
 using Application.Messages;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Domain.Models.Io;
 using Domain.Models.Motion;
@@ -30,6 +31,18 @@ namespace UI.ViewModels
             IsActive = true;
 
             deviceStateService = _deviceStateService;
+        }
+
+        /// <summary>
+        /// 触发输出IO
+        /// </summary>
+        [RelayCommand]
+        private void TriggerOutputIo(IoDisplayModel item)
+        {
+            if (item.IsOn)
+            {
+
+            }
         }
 
         public void Update(DeviceSnapshot currentDevicestate)

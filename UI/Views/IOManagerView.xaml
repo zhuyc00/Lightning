@@ -7,6 +7,33 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
     xmlns:theme="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero2">
+    <UserControl.Resources>
+        <Style x:Key="IconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="Transparent"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="Transparent"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1*"/>
@@ -55,13 +82,14 @@
                                     Width="90"
                                     Binding="{Binding Number}"/>
 
+
                 <DataGridTemplateColumn Width="36">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Image Width="24" Height="24" 
-                                   Stretch="Uniform"
-                                   HorizontalAlignment="Center" 
-                                   VerticalAlignment="Center">
+           Stretch="Uniform"
+           HorizontalAlignment="Center" 
+           VerticalAlignment="Center">
                                 <Image.Style>
                                     <Style TargetType="Image">
                                         <!-- 默认情况（IsOn 为 False 或初始状态），显示红色 -->
@@ -79,7 +107,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                
+
                 <DataGridTextColumn IsReadOnly="True"
                                     ElementStyle="{StaticResource CenteredTextBlockStyle}"
                                     FontFamily="KaiTi"
@@ -131,27 +159,27 @@
                             Width="90"
                             Binding="{Binding Number}"/>
 
+                
+
                 <DataGridTemplateColumn Width="36">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Image Width="24" Height="24" 
-                           Stretch="Uniform"
-                           HorizontalAlignment="Center" 
-                           VerticalAlignment="Center">
-                                <Image.Style>
-                                    <Style TargetType="Image">
-                                        <!-- 默认情况（IsOn 为 False 或初始状态），显示红色 -->
-                                        <Setter Property="Source" Value="/Resources/redCircle.png"/>
-
-                                        <Style.Triggers>
-                                            <!-- 当 IsOn 绑定属性的值为 True 时，切换为绿色 -->
-                                            <DataTrigger Binding="{Binding IsOn}" Value="True">
-                                                <Setter Property="Source" Value="/Resources/greenCircle.png"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Image.Style>
-                            </Image>
+                            <Button Width="24" Height="24"
+                Style="{DynamicResource IconButtonStyle}"
+                Command="{Binding DataContext.TriggerOutputIoCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}">
+                                <Image Width="24" Height="24" Stretch="Uniform">
+                                    <Image.Style>
+                                        <Style TargetType="Image">
+                                            <Setter Property="Source" Value="/Resources/redCircle.png"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsOn}" Value="True">
+                                                    <Setter Property="Source" Value="/Resources/greenCircle.png"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                            </Button>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
