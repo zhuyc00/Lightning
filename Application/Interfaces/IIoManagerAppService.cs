@@ -8,6 +8,6 @@ namespace Application.Interfaces
 {
     public interface IIoManagerAppService
     {
-
+        public bool WriteOutput(int ioNumber, uint state);
     }
 }

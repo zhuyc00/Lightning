@@ -74,6 +74,7 @@ namespace UI
             services.AddSingleton<IHostedService, ZmotionConnectionMonitorService>();
             services.AddSingleton<IDeviceStateService>(deviceStateService);
             services.AddSingleton<IIoLookupService, IoLookupService>();
+            services.AddSingleton<IIoManagerAppService, IoManagerAppService>();
 
             services.AddTransient<IIniConfigService, IniConfigService>();
             services.AddTransient<IJsonConfigService, JsonConfigService>();

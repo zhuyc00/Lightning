@@ -15,5 +15,10 @@ namespace Application.Services
         {
             motionService = _motionService;
         }
+
+        public bool WriteOutput(int ioNumber, uint state)
+        {
+            return motionService.SetOut(ioNumber, state);
+        }
     }
 }

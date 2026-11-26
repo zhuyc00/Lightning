@@ -25,12 +25,15 @@ namespace UI.ViewModels
 
         private IDeviceStateService deviceStateService;
 
-        public IOManagerViewModel(IDeviceStateService _deviceStateService)
+        private IIoManagerAppService ioManagerAppService;
+
+        public IOManagerViewModel(IDeviceStateService _deviceStateService, IIoManagerAppService _ioManagerAppService)
         {
             // 注册为消息的接收者
             IsActive = true;
 
             deviceStateService = _deviceStateService;
+            ioManagerAppService = _ioManagerAppService;
         }
 
         /// <summary>
@@ -39,10 +42,8 @@ namespace UI.ViewModels
         [RelayCommand]
         private void TriggerOutputIo(IoDisplayModel item)
         {
-            if (item.IsOn)
-            {
-
-            }
+            uint state = (uint)(item.IsOn ? 0 : 1);
+            ioManagerAppService.WriteOutput(item.Number, state);
         }
 
         public void Update(DeviceSnapshot currentDevicestate)
