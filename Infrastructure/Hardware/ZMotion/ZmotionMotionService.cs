@@ -99,6 +99,19 @@ namespace Infrastructure.Hardware.ZMotion
                 SetSpeed(pr.AxisNum, pr.MoveSpeed);
                 SetAccel(pr.AxisNum, pr.AccSpeed);
                 SetDecel(pr.AxisNum, pr.AccSpeed);
+
+                // 轴回原点信号
+                zmcaux.ZAux_Direct_SetDatumIn(handle, pr.AxisNum, pr.AxisNum);
+                zmcaux.ZAux_Direct_SetInvertIn(handle, pr.AxisNum, 1);
+                // 正向硬限位输入Io信号
+                zmcaux.ZAux_Direct_SetFwdIn(handle, pr.AxisNum, pr.AxisNum + 10);
+                zmcaux.ZAux_Direct_SetInvertIn(handle, pr.AxisNum + 10, 1);
+                // 负向硬限位输入Io信号
+                zmcaux.ZAux_Direct_SetRevIn(handle, pr.AxisNum, pr.AxisNum + 20);
+                zmcaux.ZAux_Direct_SetInvertIn(handle, pr.AxisNum + 20, 1);
+                // 回零爬行速度
+                zmcaux.ZAux_Direct_SetCreep(handle, pr.AxisNum, 1);
+
                 SetSoftFsLimit(pr.AxisNum, (float)pr.MaxDistance);
                 SetSoftRsLimit(pr.AxisNum, -(float)pr.MaxDistance);
                 Enable(pr.AxisNum);
@@ -149,7 +162,7 @@ namespace Infrastructure.Hardware.ZMotion
 
         public bool SetSpeed(int axisID, double vel)
         {
-            return zmcaux.ZAux_Direct_SetAccel(handle, axisID, (float)vel) == 0;
+            return zmcaux.ZAux_Direct_SetSpeed(handle, axisID, (float)vel) == 0;
         }
 
         public bool SetLspeed(int axisID, double vel)
@@ -199,7 +212,7 @@ namespace Infrastructure.Hardware.ZMotion
 
         public bool GoHome(int axisID)
         {
-            int ret = zmcaux.ZAux_BusCmd_Datum(handle, Convert.ToUInt32((int)axisID), homemode: 33);
+            int ret = zmcaux.ZAux_Direct_Single_Datum(handle, axisID, imode: 13);
             if (ret != 0) // todo: 记录错误码
             {
                 return false;
