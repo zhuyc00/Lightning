@@ -23,8 +23,9 @@ namespace Domain.Interfaces
         /// 轴使能
         /// </summary>
         /// <param name="axisID">轴ID</param>
+        /// <param name="enable">使能状态</param>
         /// <returns></returns>
-        public bool Enable(int axisID);
+        public bool Enable(int axisID, int enable);
 
         /// <summary>
         /// 轴断使能

@@ -94,8 +94,8 @@ namespace Infrastructure.Hardware.ZMotion
                 pr.EnableCompensation = Convert.ToBoolean(iniConfigService.Read(axisNames[i], "EnableCompensation", false));
                 pr.MaxDistance = Convert.ToDouble(iniConfigService.Read(axisNames[i], "MaxDistance", 0));
                 pr.FallbackDistance = Convert.ToDouble(iniConfigService.Read(axisNames[i], "FallbackDistance", 0));
-                zmcaux.ZAux_Direct_SetAtype(handle, pr.AxisNum, 1);
-                zmcaux.ZAux_Direct_SetUnits(handle, pr.AxisNum, 1);
+                //zmcaux.ZAux_Direct_SetAtype(handle, pr.AxisNum, 1);
+                //zmcaux.ZAux_Direct_SetUnits(handle, pr.AxisNum, 1);
                 SetSpeed(pr.AxisNum, pr.MoveSpeed);
                 SetAccel(pr.AxisNum, pr.AccSpeed);
                 SetDecel(pr.AxisNum, pr.AccSpeed);
@@ -114,7 +114,7 @@ namespace Infrastructure.Hardware.ZMotion
 
                 SetSoftFsLimit(pr.AxisNum, (float)pr.MaxDistance);
                 SetSoftRsLimit(pr.AxisNum, -(float)pr.MaxDistance);
-                Enable(pr.AxisNum);
+                Enable(pr.AxisNum, 0);
             }
 
             IsInitialized = true;
@@ -128,9 +128,9 @@ namespace Infrastructure.Hardware.ZMotion
             return zmcaux.ZAux_FastOpen(connectType, connectString, uims, out handle) == 0;
         }
 
-        public bool Enable(int axisID)
+        public bool Enable(int axisID, int enable)
         {
-            return zmcaux.ZAux_Direct_SetAxisEnable(handle, axisID, 1) == 0;
+            return zmcaux.ZAux_Direct_SetAxisEnable(handle, axisID, enable) == 0;
         }
 
         public bool Disable(int axisID)
@@ -347,5 +347,7 @@ namespace Infrastructure.Hardware.ZMotion
             }
             return true;
         }
+
+
     }
 }

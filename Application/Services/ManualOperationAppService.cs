@@ -92,5 +92,10 @@ namespace Application.Services
         {
             return motionService.SetOut(3, status);
         }
+
+        public bool Enalbe(int axisID, int enable)
+        {
+            return motionService.Enable(axisID, enable);
+        }
     }
 }

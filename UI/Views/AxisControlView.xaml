@@ -560,7 +560,7 @@
                     <!--第2行-->
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="X:" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                     <Viewbox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="30" Height="30">
-                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding EnableCommand}" CommandParameter="X"/>
                     </Viewbox>
                     <Label Grid.Row="1" Grid.Column="2" Height="30" Width="30">
                         <Image Source="/Resources/redCircle.png"/>
@@ -577,7 +577,7 @@
                     <!--第3行-->
                     <TextBlock Grid.Row="2" Grid.Column="0" Text="Y:" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                     <Viewbox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="30" Height="30">
-                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding EnableCommand}" CommandParameter="Y"/>
                     </Viewbox>
                     <Label Grid.Row="2" Grid.Column="2" Height="30" Width="30">
                         <Image Source="/Resources/redCircle.png"/>
@@ -594,7 +594,7 @@
                     <!--第4行-->
                     <TextBlock Grid.Row="3" Grid.Column="0" Text="ZL:" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                     <Viewbox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="30" Height="30">
-                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding EnableCommand}" CommandParameter="ZL"/>
                     </Viewbox>
                     <Label Grid.Row="3" Grid.Column="2" Height="30" Width="30">
                         <Image Source="/Resources/redCircle.png"/>
@@ -611,7 +611,7 @@
                     <!--第5行-->
                     <TextBlock Grid.Row="4" Grid.Column="0" Text="ZR:" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                     <Viewbox Grid.Row="4" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="30" Height="30">
-                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding EnableCommand}" CommandParameter="ZR"/>
                     </Viewbox>
                     <Label Grid.Row="4" Grid.Column="2" Height="30" Width="30">
                         <Image Source="/Resources/redCircle.png"/>

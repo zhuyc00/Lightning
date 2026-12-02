@@ -514,6 +514,38 @@ namespace UI.ViewModels
                 MessageBox.Show("轴停出现异常！");
             }
         }
+
+        /// <summary>
+        /// 轴使能
+        /// </summary>
+        /// <param name="parameter">轴</param>
+        [RelayCommand]
+        private void Enable(string parameter)
+        {
+            switch (parameter)
+            {
+                case "X":
+                    {
+                        manualOperationAppService.Enalbe(0, 0);
+                        break;
+                    }
+                case "Y":
+                    {
+                        manualOperationAppService.Enalbe(1, 1);
+                        break;
+                    }
+                case "ZL":
+                    {
+                        manualOperationAppService.Enalbe(2, 1);
+                        break;
+                    }
+                case "ZR":
+                    {
+                        manualOperationAppService.Enalbe(3, 1);
+                        break;
+                    }
+            }
+        }
     }
 
 }

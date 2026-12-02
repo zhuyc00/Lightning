@@ -77,6 +77,12 @@ namespace Application.Interfaces
         /// <returns></returns>
         public bool SwitchBlowL(uint status);
 
-        
+        /// <summary>
+        /// 轴使能
+        /// </summary>
+        /// <param name="axisID">轴ID</param>
+        /// <param name="enable">使能状态</param>
+        /// <returns></returns>
+        public bool Enalbe(int axisID, int enable);
     }
 }
