@@ -13,7 +13,8 @@ namespace Domain.Interfaces
         /// 是否链接控制器
         /// </summary>
         public bool IsConnected { get; set; }
-        /// <summary>
+
+        public Dictionary<AxisId, int> AxisMap { get; set; }
         /// 初始化
         /// </summary>
         /// <returns></returns>
@@ -25,7 +26,7 @@ namespace Domain.Interfaces
         /// <param name="axisID">轴ID</param>
         /// <param name="enable">使能状态</param>
         /// <returns></returns>
-        public bool Enable(int axisID, int enable);
+        public bool Enable(AxisId axisID, int enable);
 
         /// <summary>
         /// 轴断使能
@@ -57,7 +58,7 @@ namespace Domain.Interfaces
         /// <param name="axisID">轴ID</param>
         /// <param name="vel">起始速度</param>
         /// <returns></returns>
-        public bool SetLspeed(int axisID, double vel);
+        public bool SetLspeed(AxisId axisID, double vel);
 
         /// <summary>
         /// 设置轴加速度
@@ -81,7 +82,7 @@ namespace Domain.Interfaces
         /// <param name="axisId">轴ID</param>
         /// <param name="distance">运动距离</param>
         /// <returns></returns>
-        public bool MoveRel(int axisID, double distance);
+        public bool MoveRel(AxisId axisID, double distance);
 
         /// <summary>
         /// 绝对运动
@@ -97,21 +98,21 @@ namespace Domain.Interfaces
         /// <param name="axisId">轴ID</param>
         /// <param name="direction">运动方向 1正向 -1负向</param>
         /// <returns></returns>
-        public bool MoveJog(int axisID, int direction);
+        public bool MoveJog(AxisId axisID, int direction);
 
         /// <summary>
         /// 回零
         /// </summary>
         /// <param name="axisID">轴ID</param>
         /// <returns></returns>
-        public bool GoHome(int axisID);
+        public bool GoHome(AxisId axisID);
 
         /// <summary>
         /// 停止轴的动作
         /// </summary>
         /// <param name="axisID">轴ID</param>
         /// <returns></returns>
-        public bool StopMove(int axisID);
+        public bool StopMove(AxisId axisID);
 
         /// <summary>
         /// 获取轴实际位置

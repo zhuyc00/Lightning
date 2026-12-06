@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces;
 using Domain.Interfaces;
+using Domain.Models.Motion;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,12 +17,12 @@ namespace Application.Services
             motionService = _motionService;
         }
 
-        public bool JogMove(int axisID, int direction)
+        public bool JogMove(AxisId axisID, int direction)
         {
             return motionService.MoveJog(axisID, direction);
         }
 
-        public bool RelMove(int axisID, double distance)
+        public bool RelMove(AxisId axisID, double distance)
         {
             return motionService.MoveRel(axisID, distance);
         }
@@ -33,22 +34,22 @@ namespace Application.Services
 
         public bool StopAll()
         {
-            if(motionService.StopMove(0) == false)
+            if(motionService.StopMove(AxisId.X) == false)
             {
                 return false;
             }
-            if(motionService.StopMove(1) == false)
+            if(motionService.StopMove(AxisId.Y) == false)
             {
                 return false;
             }
-            if(motionService.StopMove(2) == false)
+            if(motionService.StopMove(AxisId.ZL) == false)
             {
                 return false;
             }
             return true;
         }
 
-        public Task<bool> HomeAxis(int axisID)
+        public Task<bool> HomeAxis(AxisId axisID)
         {
             return Task.Run(async () =>
             {
@@ -59,11 +60,11 @@ namespace Application.Services
         public bool AllHome()
         {
             // X轴
-            Task<bool> taskX = HomeAxis(0);
+            Task<bool> taskX = HomeAxis(AxisId.X);
             // Y轴
-            Task<bool> taskY = HomeAxis(1);
+            Task<bool> taskY = HomeAxis(AxisId.Y);
             // Z轴
-            Task<bool> taskZ = HomeAxis(2);
+            Task<bool> taskZ = HomeAxis(AxisId.ZL);
 
             Task.WaitAll(taskX, taskY, taskZ);
             if(taskX.Result == true && taskY.Result == true && taskZ.Result == true)
@@ -93,7 +94,7 @@ namespace Application.Services
             return motionService.SetOut(3, status);
         }
 
-        public bool Enalbe(int axisID, int enable)
+        public bool Enalbe(AxisId axisID, int enable)
         {
             return motionService.Enable(axisID, enable);
         }

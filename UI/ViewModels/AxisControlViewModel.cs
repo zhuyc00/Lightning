@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Domain.Models.Motion;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,7 +51,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if(manualOperationAppService.RelMove(0, relativeDistance) == false)
+                if(manualOperationAppService.RelMove(AxisId.X, relativeDistance) == false)
                 {
                     MessageBox.Show("X轴运动失败!");
                 }
@@ -69,7 +70,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if(manualOperationAppService.JogMove(0, 1) == false)
+                if(manualOperationAppService.JogMove(AxisId.X, 1) == false)
                 {
                     MessageBox.Show("X轴运动失败!");
                 }
@@ -88,7 +89,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.RelMove(0, -1 * relativeDistance) == false)
+                if (manualOperationAppService.RelMove(AxisId.X, -1 * relativeDistance) == false)
                 {
                     MessageBox.Show("X轴运动失败!");
                 }
@@ -107,7 +108,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.JogMove(0, -1) == false)
+                if (manualOperationAppService.JogMove(AxisId.X, -1) == false)
                 {
                     MessageBox.Show("X轴运动失败!");
                 }
@@ -130,7 +131,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.RelMove(1, relativeDistance) == false)
+                if (manualOperationAppService.RelMove(AxisId.Y, relativeDistance) == false)
                 {
                     MessageBox.Show("Y轴运动失败!");
                 }
@@ -149,7 +150,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.JogMove(1, 1) == false)
+                if (manualOperationAppService.JogMove(AxisId.Y, 1) == false)
                 {
                     MessageBox.Show("Y轴运动失败!");
                 }
@@ -168,7 +169,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.RelMove(1, -1 * relativeDistance) == false)
+                if (manualOperationAppService.RelMove(AxisId.Y, -1 * relativeDistance) == false)
                 {
                     MessageBox.Show("Y轴运动失败!");
                 }
@@ -187,7 +188,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.JogMove(1, -1) == false)
+                if (manualOperationAppService.JogMove(AxisId.Y, -1) == false)
                 {
                     MessageBox.Show("Y轴运动失败!");
                 }
@@ -210,7 +211,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.RelMove(2, relativeDistance) == false)
+                if (manualOperationAppService.RelMove(AxisId.ZL, relativeDistance) == false)
                 {
                     MessageBox.Show("ZL轴运动失败!");
                 }
@@ -229,7 +230,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.JogMove(2, 1) == false)
+                if (manualOperationAppService.JogMove(AxisId.ZL, 1) == false)
                 {
                     MessageBox.Show("ZL轴运动失败!");
                 }
@@ -248,7 +249,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.RelMove(2, -1 * relativeDistance) == false)
+                if (manualOperationAppService.RelMove(AxisId.ZL, -1 * relativeDistance) == false)
                 {
                     MessageBox.Show("ZL轴运动失败!");
                 }
@@ -267,7 +268,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.JogMove(2, -1) == false)
+                if (manualOperationAppService.JogMove(AxisId.ZL, -1) == false)
                 {
                     MessageBox.Show("ZL轴运动失败!");
                 }
@@ -289,7 +290,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.RelMove(3, relativeDistance) == false)
+                if (manualOperationAppService.RelMove(AxisId.ZR, relativeDistance) == false)
                 {
                     MessageBox.Show("ZR轴运动失败!");
                 }
@@ -308,7 +309,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.JogMove(3, 1) == false)
+                if (manualOperationAppService.JogMove(AxisId.ZR, 1) == false)
                 {
                     MessageBox.Show("ZR轴运动失败!");
                 }
@@ -327,7 +328,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.RelMove(3, -1 * relativeDistance) == false)
+                if (manualOperationAppService.RelMove(AxisId.ZR, -1 * relativeDistance) == false)
                 {
                     MessageBox.Show("ZR轴运动失败!");
                 }
@@ -346,7 +347,7 @@ namespace UI.ViewModels
         {
             try
             {
-                if (manualOperationAppService.JogMove(3, -1) == false)
+                if (manualOperationAppService.JogMove(AxisId.ZR, -1) == false)
                 {
                     MessageBox.Show("ZR轴运动失败!");
                 }
@@ -526,22 +527,22 @@ namespace UI.ViewModels
             {
                 case "X":
                     {
-                        manualOperationAppService.Enalbe(0, 0);
+                        manualOperationAppService.Enalbe(AxisId.X, 0);
                         break;
                     }
                 case "Y":
                     {
-                        manualOperationAppService.Enalbe(1, 1);
+                        manualOperationAppService.Enalbe(AxisId.Y, 1);
                         break;
                     }
                 case "ZL":
                     {
-                        manualOperationAppService.Enalbe(2, 1);
+                        manualOperationAppService.Enalbe(AxisId.ZL, 1);
                         break;
                     }
                 case "ZR":
                     {
-                        manualOperationAppService.Enalbe(3, 1);
+                        manualOperationAppService.Enalbe(AxisId.ZR, 1);
                         break;
                     }
             }

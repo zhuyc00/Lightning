@@ -55,6 +55,19 @@ namespace Infrastructure.Hardware.ZMotion
             }
         }
 
+        private Dictionary<AxisId, int> axisMap = new Dictionary<AxisId, int>();
+        public Dictionary<AxisId, int> AxisMap
+        {
+            get
+            {
+                return axisMap;
+            }
+            set
+            {
+                axisMap = value;
+            }
+        }
+
         public ZmotionMotionService(string _ip, string _configPath, IIniConfigService _iniConfigService)
         {
             ip = _ip;
@@ -81,7 +94,10 @@ namespace Infrastructure.Hardware.ZMotion
 
             for (int i = 0; i < axisNames.Count; i++)
             {
+                string axisName = axisNames[i]; 
                 AxisParameter pr = new AxisParameter();
+                AxisId axisId = Enum.Parse<AxisId>(axisName, ignoreCase: true);
+                
                 pr.AxisNum = Convert.ToInt32(iniConfigService.Read(axisNames[i], "AxisNum", 0));
                 pr.MoveSpeed = Convert.ToInt32(iniConfigService.Read(axisNames[i], "MoveSpeed", 0));
                 pr.JogSpeed = Convert.ToInt32(iniConfigService.Read(axisNames[i], "JogSpeed", 0));
@@ -94,6 +110,10 @@ namespace Infrastructure.Hardware.ZMotion
                 pr.EnableCompensation = Convert.ToBoolean(iniConfigService.Read(axisNames[i], "EnableCompensation", false));
                 pr.MaxDistance = Convert.ToDouble(iniConfigService.Read(axisNames[i], "MaxDistance", 0));
                 pr.FallbackDistance = Convert.ToDouble(iniConfigService.Read(axisNames[i], "FallbackDistance", 0));
+
+                // 建立axisId -> 轴号的映射
+                AxisMap[axisId] = pr.AxisNum;
+
                 //zmcaux.ZAux_Direct_SetAtype(handle, pr.AxisNum, 1);
                 //zmcaux.ZAux_Direct_SetUnits(handle, pr.AxisNum, 1);
                 SetSpeed(pr.AxisNum, pr.MoveSpeed);
@@ -114,7 +134,7 @@ namespace Infrastructure.Hardware.ZMotion
 
                 SetSoftFsLimit(pr.AxisNum, (float)pr.MaxDistance);
                 SetSoftRsLimit(pr.AxisNum, -(float)pr.MaxDistance);
-                Enable(pr.AxisNum, 0);
+                Enable(axisId, 0);
             }
 
             IsInitialized = true;
@@ -128,9 +148,10 @@ namespace Infrastructure.Hardware.ZMotion
             return zmcaux.ZAux_FastOpen(connectType, connectString, uims, out handle) == 0;
         }
 
-        public bool Enable(int axisID, int enable)
+        public bool Enable(AxisId axisID, int enable)
         {
-            return zmcaux.ZAux_Direct_SetAxisEnable(handle, axisID, enable) == 0;
+            int axisNum = axisMap[axisID];
+            return zmcaux.ZAux_Direct_SetAxisEnable(handle, axisNum, enable) == 0;
         }
 
         public bool Disable(int axisID)
@@ -165,9 +186,10 @@ namespace Infrastructure.Hardware.ZMotion
             return zmcaux.ZAux_Direct_SetSpeed(handle, axisID, (float)vel) == 0;
         }
 
-        public bool SetLspeed(int axisID, double vel)
+        public bool SetLspeed(AxisId axisID, double vel)
         {
-            return zmcaux.ZAux_Direct_SetLspeed(handle, axisID, (float)vel) == 0;
+            int axisNum = axisMap[axisID];
+            return zmcaux.ZAux_Direct_SetLspeed(handle, axisNum, (float)vel) == 0;
         }
 
         public bool SetAccel(int axisID, double vel)
@@ -180,9 +202,10 @@ namespace Infrastructure.Hardware.ZMotion
             return zmcaux.ZAux_Direct_SetDecel(handle, axisID, (float)vel) == 0;
         }
 
-        public bool MoveRel(int axisID, double distance)
+        public bool MoveRel(AxisId axisID, double distance)
         {
-            int ret = zmcaux.ZAux_Direct_Single_Move(handle, axisID, (float)distance);
+            int axisNum = axisMap[axisID];
+            int ret = zmcaux.ZAux_Direct_Single_Move(handle, axisNum, (float)distance);
             if (ret != 0) // todo: 记录错误码
             {
                 return false;
@@ -200,9 +223,10 @@ namespace Infrastructure.Hardware.ZMotion
             return true;
         }
 
-        public bool MoveJog(int axisID, int direction)
+        public bool MoveJog(AxisId axisID, int direction)
         {
-            int ret = zmcaux.ZAux_Direct_Single_Vmove(handle, axisID, direction);
+            int axisNum = axisMap[axisID];
+            int ret = zmcaux.ZAux_Direct_Single_Vmove(handle, axisNum, direction);
             if (ret != 0) // todo: 记录错误码
             {
                 return false;
@@ -210,9 +234,10 @@ namespace Infrastructure.Hardware.ZMotion
             return true;
         }
 
-        public bool GoHome(int axisID)
+        public bool GoHome(AxisId axisID)
         {
-            int ret = zmcaux.ZAux_Direct_Single_Datum(handle, axisID, imode: 13);
+            int axisNum = axisMap[axisID];
+            int ret = zmcaux.ZAux_Direct_Single_Datum(handle, axisNum, imode: 13);
             if (ret != 0) // todo: 记录错误码
             {
                 return false;
@@ -220,9 +245,10 @@ namespace Infrastructure.Hardware.ZMotion
             return true;
         }
 
-        public bool StopMove(int axisID)
+        public bool StopMove(AxisId axisID)
         {
-            int ret = zmcaux.ZAux_Direct_Single_Cancel(handle, axisID, imode:3);
+            int axisNum = axisMap[axisID];
+            int ret = zmcaux.ZAux_Direct_Single_Cancel(handle, axisNum, imode:3);
             if(ret != 0) // todo：记录错误码
             {
                 return false;

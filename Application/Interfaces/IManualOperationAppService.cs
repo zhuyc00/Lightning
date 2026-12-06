@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Domain.Models.Motion;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,7 +15,7 @@ namespace Application.Interfaces
         /// <param name="axisID">轴ID</param>
         /// <param name="distance">运动距离</param>
         /// <returns></returns>
-        public bool RelMove(int axisID, double distance);
+        public bool RelMove(AxisId axisID, double distance);
 
         /// <summary>
         /// Jog运动
@@ -22,7 +23,7 @@ namespace Application.Interfaces
         /// <param name="axisID">轴ID</param>
         /// <param name="direction">运动方向 1正向 -1负向</param>
         /// <returns></returns>
-        public bool JogMove(int axisID, int direction);
+        public bool JogMove(AxisId axisID, int direction);
 
         /// <summary>
         /// 运动到指定位置(上料位、下料位、左平台相机焦点...)
@@ -41,7 +42,7 @@ namespace Application.Interfaces
         /// </summary>
         /// <param name="axisID">轴ID</param>
         /// <returns></returns>
-        public Task<bool> HomeAxis(int axisID);
+        public Task<bool> HomeAxis(AxisId axisID);
 
         /// <summary>
         /// 一切回零
@@ -83,6 +84,6 @@ namespace Application.Interfaces
         /// <param name="axisID">轴ID</param>
         /// <param name="enable">使能状态</param>
         /// <returns></returns>
-        public bool Enalbe(int axisID, int enable);
+        public bool Enalbe(AxisId axisID, int enable);
     }
 }
