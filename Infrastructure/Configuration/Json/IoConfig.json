@@ -54,5 +54,5 @@
   { "Number": 51, "Name": "总气阀",      "Type": "Output" },
   { "Number": 52, "Name": "左吹气",      "Type": "Output" },
   { "Number": 53, "Name": "右吹气",      "Type": "Output" },
-  { "Number": 54, "Name": "真空隔断阀",      "Type": "Output" },
+  { "Number": 54, "Name": "真空隔断阀",      "Type": "Output" }
 ]

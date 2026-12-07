@@ -1117,10 +1117,9 @@
                     <TextBlock Grid.Row="1"
                                Grid.Column="1"
                                Text="X:"
-                               HorizontalAlignment="Left"
+                               HorizontalAlignment="Center"
                                VerticalAlignment="Center"
-                               FontWeight="Bold"
-                               Margin="39,0,0,0" />
+                               FontWeight="Bold"/>
                     <Viewbox Grid.Row="1"
                              Grid.Column="2"
                              HorizontalAlignment="Center"
@@ -1135,43 +1134,37 @@
                     <Label Grid.Row="1"
                            Grid.Column="3"
                            Height="30"
-                           Width="30"
-                           Margin="42,27,41,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Label Grid.Row="1"
                            Grid.Column="4"
                            Height="30"
-                           Width="30"
-                           Margin="42,27,42,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Label Grid.Row="1"
                            Grid.Column="5"
                            Height="30"
-                           Width="30"
-                           Margin="41,27,42,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Button Grid.Row="1"
                             Grid.Column="6"
                             Height="25"
-                            Width="35"
-                            Margin="39,29,40,29" />
+                            Width="35"/>
                     <Button Grid.Row="1"
                             Grid.Column="7"
                             Height="25"
-                            Width="35"
-                            Margin="39,29,39,29" />
+                            Width="35"/>
 
                     <!--第3行-->
                     <TextBlock Grid.Row="2"
                                Grid.Column="1"
                                Text="Y:"
-                               HorizontalAlignment="Left"
+                               HorizontalAlignment="Center"
                                VerticalAlignment="Center"
-                               FontWeight="Bold"
-                               Margin="39,0,0,0" />
+                               FontWeight="Bold"/>
                     <Viewbox Grid.Row="2"
                              Grid.Column="2"
                              HorizontalAlignment="Center"
@@ -1186,43 +1179,37 @@
                     <Label Grid.Row="2"
                            Grid.Column="3"
                            Height="30"
-                           Width="30"
-                           Margin="42,26,41,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Label Grid.Row="2"
                            Grid.Column="4"
                            Height="30"
-                           Width="30"
-                           Margin="42,26,42,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Label Grid.Row="2"
                            Grid.Column="5"
                            Height="30"
-                           Width="30"
-                           Margin="41,26,42,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Button Grid.Row="2"
                             Grid.Column="6"
                             Height="25"
-                            Width="35"
-                            Margin="39,29,40,29" />
+                            Width="35"/>
                     <Button Grid.Row="2"
                             Grid.Column="7"
                             Height="25"
-                            Width="35"
-                            Margin="39,29,39,29" />
+                            Width="35"/>
 
                     <!--第4行-->
                     <TextBlock Grid.Row="3"
                                Grid.Column="1"
                                Text="ZL:"
-                               HorizontalAlignment="Left"
+                               HorizontalAlignment="Center"
                                VerticalAlignment="Center"
-                               FontWeight="Bold"
-                               Margin="34,0,0,0" />
+                               FontWeight="Bold"/>
                     <Viewbox Grid.Row="3"
                              Grid.Column="2"
                              HorizontalAlignment="Center"
@@ -1237,43 +1224,37 @@
                     <Label Grid.Row="3"
                            Grid.Column="3"
                            Height="30"
-                           Width="30"
-                           Margin="42,26,41,27">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Label Grid.Row="3"
                            Grid.Column="4"
                            Height="30"
-                           Width="30"
-                           Margin="42,26,42,27">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Label Grid.Row="3"
                            Grid.Column="5"
                            Height="30"
-                           Width="30"
-                           Margin="41,26,42,27">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Button Grid.Row="3"
                             Grid.Column="6"
                             Height="25"
-                            Width="35"
-                            Margin="39,29,40,29" />
+                            Width="35"/>
                     <Button Grid.Row="3"
                             Grid.Column="7"
                             Height="25"
-                            Width="35"
-                            Margin="39,29,39,29" />
+                            Width="35"/>
 
                     <!--第5行-->
                     <TextBlock Grid.Row="4"
                                Grid.Column="1"
                                Text="ZR:"
-                               HorizontalAlignment="Left"
+                               HorizontalAlignment="Center"
                                VerticalAlignment="Center"
-                               FontWeight="Bold"
-                               Margin="34,0,0,0" />
+                               FontWeight="Bold"/>
                     <Viewbox Grid.Row="4"
                              Grid.Column="2"
                              HorizontalAlignment="Center"
@@ -1288,34 +1269,29 @@
                     <Label Grid.Row="4"
                            Grid.Column="3"
                            Height="30"
-                           Width="30"
-                           Margin="42,26,41,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Label Grid.Row="4"
                            Grid.Column="4"
                            Height="30"
-                           Width="30"
-                           Margin="42,26,42,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Label Grid.Row="4"
                            Grid.Column="5"
                            Height="30"
-                           Width="30"
-                           Margin="41,26,42,26">
+                           Width="30">
                         <Image Source="/Resources/redCircle.png" />
                     </Label>
                     <Button Grid.Row="4"
                             Grid.Column="6"
                             Height="25"
-                            Width="35"
-                            Margin="39,28,40,29" />
+                            Width="35"/>
                     <Button Grid.Row="4"
                             Grid.Column="7"
                             Height="25"
-                            Width="35"
-                            Margin="39,28,39,29" />
+                            Width="35"/>
                 </Grid>
             </TabItem>
             <TabItem Width="70"
