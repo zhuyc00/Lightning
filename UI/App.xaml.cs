@@ -1,10 +1,12 @@
 ﻿using Application.Interfaces;
 using Application.Services;
+using Common.Logging;
 using CommunityToolkit.Mvvm.Messaging;
 using Domain.Interfaces;
 using Infrastructure.Configuration.Ini;
 using Infrastructure.Configuration.Json;
 using Infrastructure.Hardware.ZMotion;
+using Infrastructure.Logging;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Configuration;
@@ -75,6 +77,7 @@ namespace UI
             services.AddSingleton<IDeviceStateService>(deviceStateService);
             services.AddSingleton<IIoLookupService, IoLookupService>();
             services.AddSingleton<IIoManagerAppService, IoManagerAppService>();
+            services.AddSingleton<ILoggerManager, NLogLoggerManager>();
 
             services.AddTransient<IIniConfigService, IniConfigService>();
             services.AddTransient<IJsonConfigService, JsonConfigService>();
