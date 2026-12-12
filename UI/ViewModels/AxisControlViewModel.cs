@@ -1,4 +1,5 @@
 ﻿using Application.Interfaces;
+using Common.Logging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Domain.Models.Motion;
@@ -15,6 +16,8 @@ namespace UI.ViewModels
     {
 
         private readonly IManualOperationAppService manualOperationAppService;
+
+        private readonly ILoggerManager loggerManager;
 
         [ObservableProperty]
         private double relativeDistance;
@@ -36,9 +39,10 @@ namespace UI.ViewModels
 
         }
 
-        public AxisControlViewModel(IManualOperationAppService _manualOperationAppService):this()
+        public AxisControlViewModel(IManualOperationAppService _manualOperationAppService, ILoggerManager _loggerManager):this()
         {
             manualOperationAppService = _manualOperationAppService;
+            loggerManager = _loggerManager;
         }
 
         #region X轴
@@ -55,6 +59,7 @@ namespace UI.ViewModels
                 {
                     MessageBox.Show("X轴运动失败!");
                 }
+                loggerManager.Info("X轴运动" + relativeDistance);
             }
             catch(Exception ex)
             {
