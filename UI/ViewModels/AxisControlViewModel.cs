@@ -59,7 +59,6 @@ namespace UI.ViewModels
                 {
                     MessageBox.Show("X轴运动失败!");
                 }
-                loggerManager.Info("X轴运动" + relativeDistance);
             }
             catch(Exception ex)
             {

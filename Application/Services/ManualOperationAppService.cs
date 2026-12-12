@@ -1,4 +1,5 @@
 ﻿using Application.Interfaces;
+using Common.Logging;
 using Domain.Interfaces;
 using Domain.Models.Motion;
 using System;
@@ -12,9 +13,12 @@ namespace Application.Services
     public class ManualOperationAppService : IManualOperationAppService
     {
         private readonly IMotionService motionService;
-        public ManualOperationAppService(IMotionService _motionService)
+
+        private readonly ILoggerManager log;
+        public ManualOperationAppService(IMotionService _motionService, ILoggerManager _log)
         {
             motionService = _motionService;
+            log = _log;
         }
 
         public bool JogMove(AxisId axisID, int direction)
@@ -24,7 +28,18 @@ namespace Application.Services
 
         public bool RelMove(AxisId axisID, double distance)
         {
-            return motionService.MoveRel(axisID, distance);
+            log.Info($"轴{axisID}相对运动{distance}");
+            bool result = motionService.MoveRel(axisID, distance);
+            if(result == true)
+            {
+                log.Info($"轴{axisID}相对运动执行成功");
+            }
+            else
+            {
+                log.Info($"轴{axisID}相对运动执行失败");
+            }
+
+            return result;
         }
 
         public bool MoveToNamedPosition()
