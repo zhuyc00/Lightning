@@ -6,7 +6,751 @@
              xmlns:local="clr-namespace:UI.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="TabItem.Selected.Background"
+                 Color="#FFFFFF" />
+        <SolidColorBrush x:Key="TabItem.Selected.Border"
+                 Color="#ACACAC" />
+        <Style x:Key="TabControlStyle1" TargetType="{x:Type TabControl}">
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="{StaticResource TabItem.Selected.Background}" />
+            <Setter Property="BorderBrush" Value="{StaticResource TabItem.Selected.Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TabControl}">
+                        <Grid x:Name="templateRoot"
+                              ClipToBounds="true"
+                              SnapsToDevicePixels="true"
+                              KeyboardNavigation.TabNavigation="Local">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="ColumnDefinition0" />
+                                <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition x:Name="RowDefinition0"
+                                       Height="Auto" />
+                                <RowDefinition x:Name="RowDefinition1"
+                                       Height="*" />
+                            </Grid.RowDefinitions>
+                            <TabPanel x:Name="headerPanel"
+                              Background="Transparent"
+                              Grid.Column="0"
+                              IsItemsHost="true"
+                              Margin="2,2,2,0"
+                              Grid.Row="0"
+                              KeyboardNavigation.TabIndex="1"
+                              Panel.ZIndex="1" />
+                            <Border x:Name="contentPanel"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Grid.Column="0"
+                            KeyboardNavigation.DirectionalNavigation="Contained"
+                            Grid.Row="1"
+                            KeyboardNavigation.TabIndex="2"
+                            KeyboardNavigation.TabNavigation="Local">
+                                <ContentPresenter x:Name="PART_SelectedContentHost"
+                                          ContentSource="SelectedContent"
+                                          Margin="{TemplateBinding Padding}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="TabStripPlacement"
+                             Value="Bottom">
+                                <Setter Property="Grid.Row"
+                                TargetName="headerPanel"
+                                Value="1" />
+                                <Setter Property="Grid.Row"
+                                TargetName="contentPanel"
+                                Value="0" />
+                                <Setter Property="Height"
+                                TargetName="RowDefinition0"
+                                Value="*" />
+                                <Setter Property="Height"
+                                TargetName="RowDefinition1"
+                                Value="Auto" />
+                                <Setter Property="Margin"
+                                TargetName="headerPanel"
+                                Value="2,0,2,2" />
+                            </Trigger>
+                            <Trigger Property="TabStripPlacement"
+                             Value="Left">
+                                <Setter Property="Grid.Row"
+                                TargetName="headerPanel"
+                                Value="0" />
+                                <Setter Property="Grid.Row"
+                                TargetName="contentPanel"
+                                Value="0" />
+                                <Setter Property="Grid.Column"
+                                TargetName="headerPanel"
+                                Value="0" />
+                                <Setter Property="Grid.Column"
+                                TargetName="contentPanel"
+                                Value="1" />
+                                <Setter Property="Width"
+                                TargetName="ColumnDefinition0"
+                                Value="Auto" />
+                                <Setter Property="Width"
+                                TargetName="ColumnDefinition1"
+                                Value="*" />
+                                <Setter Property="Height"
+                                TargetName="RowDefinition0"
+                                Value="*" />
+                                <Setter Property="Height"
+                                TargetName="RowDefinition1"
+                                Value="0" />
+                                <Setter Property="Margin"
+                                TargetName="headerPanel"
+                                Value="2,2,0,2" />
+                            </Trigger>
+                            <Trigger Property="TabStripPlacement"
+                             Value="Right">
+                                <Setter Property="Grid.Row"
+                                TargetName="headerPanel"
+                                Value="0" />
+                                <Setter Property="Grid.Row"
+                                TargetName="contentPanel"
+                                Value="0" />
+                                <Setter Property="Grid.Column"
+                                TargetName="headerPanel"
+                                Value="1" />
+                                <Setter Property="Grid.Column"
+                                TargetName="contentPanel"
+                                Value="0" />
+                                <Setter Property="Width"
+                                TargetName="ColumnDefinition0"
+                                Value="*" />
+                                <Setter Property="Width"
+                                TargetName="ColumnDefinition1"
+                                Value="Auto" />
+                                <Setter Property="Height"
+                                TargetName="RowDefinition0"
+                                Value="*" />
+                                <Setter Property="Height"
+                                TargetName="RowDefinition1"
+                                Value="0" />
+                                <Setter Property="Margin"
+                                TargetName="headerPanel"
+                                Value="0,2,2,2" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled"
+                             Value="false">
+                                <Setter Property="TextElement.Foreground"
+                                TargetName="templateRoot"
+                                Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="2"
+                           StrokeDashArray="1 2"
+                           Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                           SnapsToDevicePixels="true"
+                           StrokeThickness="1" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <LinearGradientBrush x:Key="TabItem.Static.Background"
+                     EndPoint="0,1"
+                     StartPoint="0,0">
+            <GradientStop Color="#F0F0F0"
+                  Offset="0.0" />
+            <GradientStop Color="#E5E5E5"
+                  Offset="1.0" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="TabItem.Static.Border"
+                 Color="#ACACAC" />
+        <LinearGradientBrush x:Key="TabItem.MouseOver.Background"
+                     EndPoint="0,1"
+                     StartPoint="0,0">
+            <GradientStop Color="#ECF4FC"
+                  Offset="0.0" />
+            <GradientStop Color="#DCECFC"
+                  Offset="1.0" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="TabItem.MouseOver.Border"
+                 Color="#7EB4EA" />
+        <SolidColorBrush x:Key="TabItem.Selected.Background1"
+                 Color="#FFFFFF" />
+        <SolidColorBrush x:Key="TabItem.Selected.Border1"
+                 Color="#ACACAC" />
+        <SolidColorBrush x:Key="TabItem.Disabled.Background"
+                 Color="#F0F0F0" />
+        <SolidColorBrush x:Key="TabItem.Disabled.Border"
+                 Color="#D9D9D9" />
+        <Style x:Key="TabControlItemContainerStyle1"
+       TargetType="{x:Type TabItem}">
+            <Setter Property="FocusVisualStyle"
+            Value="{StaticResource FocusVisual}" />
+            <Setter Property="Foreground"
+            Value="Black" />
+            <Setter Property="Background"
+            Value="{StaticResource TabItem.Static.Background}" />
+            <Setter Property="BorderBrush"
+            Value="{StaticResource TabItem.Static.Border}" />
+            <Setter Property="Margin"
+            Value="0" />
+            <Setter Property="Padding"
+            Value="6,2,6,2" />
+            <Setter Property="HorizontalContentAlignment"
+            Value="Stretch" />
+            <Setter Property="VerticalContentAlignment"
+            Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TabItem}">
+                        <Grid x:Name="templateRoot"
+                      SnapsToDevicePixels="true">
+                            <Border x:Name="mainBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1,1,1,0"
+                            Margin="0">
+                                <Border x:Name="innerBorder"
+                                Background="{StaticResource TabItem.Selected.Background1}"
+                                BorderBrush="{StaticResource TabItem.Selected.Border1}"
+                                BorderThickness="1,1,1,0"
+                                Margin="-1"
+                                Opacity="0" />
+                            </Border>
+                            <ContentPresenter x:Name="contentPresenter"
+                                      ContentSource="Header"
+                                      Focusable="False"
+                                      HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                                      Margin="{TemplateBinding Padding}"
+                                      RecognizesAccessKey="True"
+                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                      VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="true" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Left" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.MouseOver.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.MouseOver.Border}" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,1,0,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,1,0,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="true" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Bottom" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.MouseOver.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.MouseOver.Border}" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,0,1,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,0,1,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="true" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Right" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.MouseOver.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.MouseOver.Border}" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="0,1,1,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="0,1,1,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="true" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Top" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.MouseOver.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.MouseOver.Border}" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,1,1,0" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,1,1,0" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="false" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Left" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Opacity"
+                                TargetName="contentPresenter"
+                                Value="0.56" />
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.Disabled.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.Disabled.Border}" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,1,0,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,1,0,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="false" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Bottom" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Opacity"
+                                TargetName="contentPresenter"
+                                Value="0.56" />
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.Disabled.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.Disabled.Border}" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,0,1,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,0,1,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="false" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Right" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Opacity"
+                                TargetName="contentPresenter"
+                                Value="0.56" />
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.Disabled.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.Disabled.Border}" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="0,1,1,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="0,1,1,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="false" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Top" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Opacity"
+                                TargetName="contentPresenter"
+                                Value="0.56" />
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.Disabled.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="mainBorder"
+                                Value="{StaticResource TabItem.Disabled.Border}" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,1,1,0" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,1,1,0" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="false" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Left" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,1,0,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,1,0,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="true" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Left" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Panel.ZIndex"
+                                Value="1" />
+                                <Setter Property="Margin"
+                                Value="-2,-2,0,-2" />
+                                <Setter Property="Opacity"
+                                TargetName="innerBorder"
+                                Value="1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,1,0,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,1,0,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="false" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Bottom" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,0,1,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,0,1,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="true" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Bottom" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Panel.ZIndex"
+                                Value="1" />
+                                <Setter Property="Margin"
+                                Value="-2,0,-2,-2" />
+                                <Setter Property="Opacity"
+                                TargetName="innerBorder"
+                                Value="1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,0,1,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,0,1,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="false" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Right" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="0,1,1,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="0,1,1,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="true" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Right" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Panel.ZIndex"
+                                Value="1" />
+                                <Setter Property="Margin"
+                                Value="0,-2,-2,-2" />
+                                <Setter Property="Opacity"
+                                TargetName="innerBorder"
+                                Value="1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="0,1,1,1" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="0,1,1,1" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="false" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Top" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,1,1,0" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,1,1,0" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Mode=Self}}"
+                                       Value="true" />
+                                    <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}"
+                                       Value="Top" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Panel.ZIndex"
+                                Value="1" />
+                                <Setter Property="Margin"
+                                Value="-2,-2,-2,0" />
+                                <Setter Property="BorderThickness"
+                                TargetName="innerBorder"
+                                Value="1,1,1,0" />
+                                <Setter Property="BorderThickness"
+                                TargetName="mainBorder"
+                                Value="1,1,1,0" />
+                                <Setter Property="Background"
+                                TargetName="mainBorder"
+                                Value="#d7e4f2" />
+                            </MultiDataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="TextBox.Static.Border" Color="#696969"/>
+        <SolidColorBrush x:Key="TextBox.MouseOver.Border" Color="#696969"/>
+        <SolidColorBrush x:Key="TextBox.Focus.Border" Color="#696969"/>
+        <Style x:Key="TextBoxStyle1" TargetType="{x:Type TextBox}">
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource TextBox.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="AllowDrop" Value="true"/>
+            <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
+            <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource TextBox.MouseOver.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource TextBox.Focus.Border}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsInactiveSelectionHighlightEnabled" Value="true"/>
+                        <Condition Property="IsSelectionActive" Value="false"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="SelectionBrush" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="LargeCalendarStyle" TargetType="{x:Type Calendar}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Calendar}">
+                        <Viewbox Height="250">
+                            <CalendarItem x:Name="PART_CalendarItem"
+                                  Background="{TemplateBinding Background}"
+                                  BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}"/>
+                        </Viewbox>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="Button.Static.Background"
+                 Color="#d7e4f2" />
+        <SolidColorBrush x:Key="Button.Static.Border"
+                 Color="#fdfdfd" />
+        <SolidColorBrush x:Key="Button.MouseOver.Background"
+                 Color="#FFBEE6FD" />
+        <SolidColorBrush x:Key="Button.MouseOver.Border"
+                 Color="#FF3C7FB1" />
+        <SolidColorBrush x:Key="Button.Pressed.Background"
+                 Color="#FFC4E5F6" />
+        <SolidColorBrush x:Key="Button.Pressed.Border"
+                 Color="#FF2C628B" />
+        <SolidColorBrush x:Key="Button.Disabled.Background"
+                 Color="#FFF4F4F4" />
+        <SolidColorBrush x:Key="Button.Disabled.Border"
+                 Color="#FFADB2B5" />
+        <SolidColorBrush x:Key="Button.Disabled.Foreground"
+                 Color="#FF838383" />
+        <Style x:Key="RoundedButtonStyle"
+       TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle"
+            Value="{StaticResource FocusVisual}" />
+            <Setter Property="Background"
+            Value="{StaticResource Button.Static.Background}" />
+            <Setter Property="BorderBrush"
+            Value="{StaticResource Button.Static.Border}" />
+            <Setter Property="Foreground"
+            Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+            <Setter Property="BorderThickness"
+            Value="2" />
+            <Setter Property="HorizontalContentAlignment"
+            Value="Center" />
+            <Setter Property="VerticalContentAlignment"
+            Value="Center" />
+            <Setter Property="Padding"
+            Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        SnapsToDevicePixels="true"
+                        CornerRadius="3">
+                            <ContentPresenter x:Name="contentPresenter"
+                                      Focusable="False"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      Margin="{TemplateBinding Padding}"
+                                      RecognizesAccessKey="True"
+                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted"
+                             Value="true">
+                                <Setter Property="BorderBrush"
+                                TargetName="border"
+                                Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver"
+                             Value="true">
+                                <Setter Property="BorderBrush"
+                                TargetName="border"
+                                Value="{StaticResource Button.MouseOver.Border}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed"
+                             Value="true">
+                                <Setter Property="Background"
+                                TargetName="border"
+                                Value="{StaticResource Button.Pressed.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="border"
+                                Value="{StaticResource Button.Pressed.Border}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled"
+                             Value="false">
+                                <Setter Property="Background"
+                                TargetName="border"
+                                Value="{StaticResource Button.Disabled.Background}" />
+                                <Setter Property="BorderBrush"
+                                TargetName="border"
+                                Value="{StaticResource Button.Disabled.Border}" />
+                                <Setter Property="TextElement.Foreground"
+                                TargetName="contentPresenter"
+                                Value="{StaticResource Button.Disabled.Foreground}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
     <Grid>
-        <TextBlock Text="Log"/>
+        <TabControl ItemContainerStyle="{DynamicResource TabControlItemContainerStyle1}"
+                    Style="{DynamicResource TabControlStyle1}"
+                    FontSize="14.25pt"
+                    FontFamily="KaiTi"
+                    Background="#f0f0f0">
+            <TabItem Width="120" Height="30" Header="生产信息"/>
+            <TabItem Width="120" Height="30" Header="Log日志">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="6*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="起始时间:" VerticalAlignment="Center" Margin="30,0,0,0"/>
+                            <DatePicker Width="180" CalendarStyle="{StaticResource LargeCalendarStyle}" VerticalAlignment="Center"
+                                        SelectedDate="{Binding StartDate}"
+                                        SelectedDateFormat="Long"/>
+                            <Label Content="结束时间:" VerticalAlignment="Center" Margin="30,0,0,0"/>
+                            <DatePicker Width="180" CalendarStyle="{StaticResource LargeCalendarStyle}" VerticalAlignment="Center"
+                                        SelectedDate="{Binding EndDate}"
+                                        SelectedDateFormat="Long"/>
+                            <Button Content="查询" Style="{StaticResource RoundedButtonStyle}" Height="50" Width="120" VerticalAlignment="Center"
+                                    Command="{Binding QueryLogsCommand}"
+                                    Margin="30,0,0,0"/>
+                            <Label Content="关键字:" VerticalAlignment="Center" Margin="70,0,0,0"/>
+                            <TextBox Height="30" Width="200" VerticalAlignment="Center" VerticalContentAlignment="Center" />
+                            <Button Content="查找" Style="{StaticResource RoundedButtonStyle}" Height="50" Width="120" VerticalAlignment="Center"
+                                    Command="{Binding SearchLogsCommand}"
+                                    Margin="30,0,0,0"/>
+                        </StackPanel>
+                        
+                    </Grid>
+                    <Grid Grid.Row="1">
+                        <TextBox Style="{DynamicResource TextBoxStyle1}" 
+                                 Text="{Binding }"
+                                 IsReadOnly="True"
+                                 AcceptsReturn="True"       
+                                 TextWrapping="Wrap"
+                                 BorderBrush="Black"
+                                 BorderThickness="1"
+                                 VerticalScrollBarVisibility="Auto"
+                                 HorizontalScrollBarVisibility="Disabled"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Width="120" Height="30" Header="LaserReport"/>
+        </TabControl>
     </Grid>
 </UserControl>
