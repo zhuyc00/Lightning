@@ -13,7 +13,7 @@ namespace Infrastructure.Logging
         /// <summary>
         /// 日志文件目录
         /// </summary>
-        private readonly string logDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs");
+        private readonly string logDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs");
 
         /// <summary>
         /// Log

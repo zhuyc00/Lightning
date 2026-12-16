@@ -56,6 +56,7 @@ namespace UI.ViewModels
         /// <summary>
         /// 查找日志
         /// </summary>
+        [RelayCommand]
         private void SearchLogs()
         {
 

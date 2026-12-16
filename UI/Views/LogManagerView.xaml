@@ -729,11 +729,6 @@
                             <Button Content="查询" Style="{StaticResource RoundedButtonStyle}" Height="50" Width="120" VerticalAlignment="Center"
                                     Command="{Binding QueryLogsCommand}"
                                     Margin="30,0,0,0"/>
-                            <Label Content="关键字:" VerticalAlignment="Center" Margin="70,0,0,0"/>
-                            <TextBox Height="30" Width="200" VerticalAlignment="Center" VerticalContentAlignment="Center" />
-                            <Button Content="查找" Style="{StaticResource RoundedButtonStyle}" Height="50" Width="120" VerticalAlignment="Center"
-                                    Command="{Binding SearchLogsCommand}"
-                                    Margin="30,0,0,0"/>
                         </StackPanel>
                         
                     </Grid>
