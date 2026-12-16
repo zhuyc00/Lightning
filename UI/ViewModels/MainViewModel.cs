@@ -76,7 +76,7 @@ namespace UI.ViewModels
                     }
                 case PageType.LogManager:
                     {
-                        CurrentViewModel = new LogManagerViewModel();
+                        CurrentViewModel = App.Current.Services.GetService<LogManagerViewModel>();
                         break;
                     }
                 case PageType.IOManager:

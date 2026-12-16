@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Common.Logging;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
@@ -27,24 +28,29 @@ namespace UI.ViewModels
         /// </summary>
         [ObservableProperty]
         private string logsData;
+
+        private ILogQueryService logQueryService;
         
-        public LogManagerViewModel()
+        public LogManagerViewModel(ILogQueryService _logQueryService)
         {
+            logQueryService = _logQueryService;
+
             // 默认当月第一天
             StartDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
-
             // 默认当月最后一天
             int daysInMonth = DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month);
             EndDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, daysInMonth);
+
+
         }
 
         /// <summary>
         /// 查询日志
         /// </summary>
         [RelayCommand]
-        private void QueryLogs()
+        private async Task QueryLogs()
         {
-
+            LogsData = await logQueryService.Query(StartDate, endDate);
         }
 
         /// <summary>

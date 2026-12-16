@@ -739,7 +739,7 @@
                     </Grid>
                     <Grid Grid.Row="1">
                         <TextBox Style="{DynamicResource TextBoxStyle1}" 
-                                 Text="{Binding }"
+                                 Text="{Binding LogsData}"
                                  IsReadOnly="True"
                                  AcceptsReturn="True"       
                                  TextWrapping="Wrap"
