@@ -22,7 +22,7 @@
             <!--菜单栏-->
             <Menu DockPanel.Dock="Top"
                       Grid.Row="0"
-                      Background="#F0F0F0"
+                      Background="#f8f8f8"
                       BorderBrush="#A0A0A0"
                       BorderThickness="0,0,0,1"
                       FontFamily="KaiTi"
