@@ -13,11 +13,15 @@
     <None Remove="Resources\BlowR.png" />
     <None Remove="Resources\fileNew.png" />
     <None Remove="Resources\greenCircle.png" />
+    <None Remove="Resources\importFile.png" />
     <None Remove="Resources\lightning.png" />
+    <None Remove="Resources\newFill.png" />
+    <None Remove="Resources\openFill.png" />
     <None Remove="Resources\pause.png" />
     <None Remove="Resources\play.png" />
     <None Remove="Resources\Pump.png" />
     <None Remove="Resources\redCircle.png" />
+    <None Remove="Resources\saveAsFill.png" />
     <None Remove="Resources\stop.png" />
     <None Remove="Resources\Vacuum.png" />
   </ItemGroup>
@@ -42,14 +46,20 @@
     <Resource Include="Resources\BlowR.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Resources\fileNew.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="Resources\greenCircle.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\importFile.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\lightning.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\newFill.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\openFill.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\pause.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -62,6 +72,9 @@
     </Resource>
     <Resource Include="Resources\redCircle.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\saveAsFill.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\stop.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
