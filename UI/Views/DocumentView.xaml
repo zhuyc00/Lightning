@@ -183,8 +183,15 @@
                 <ColumnDefinition Width="100"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <ListBox Grid.Column="1" Margin="0,0,35,0" FontFamily="KaiTi" FontSize="13.25pt" VerticalAlignment="Top" Height="400">
-                
+            <ListBox Grid.Column="1" Margin="0,0,35,0" FontFamily="KaiTi" FontSize="13.25pt" VerticalAlignment="Top" Height="400" ItemsSource="{Binding Layers}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox IsChecked="{Binding IsChecked}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding Name}" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
             </ListBox>
         </Grid>
     </Grid>

@@ -52,6 +52,7 @@ namespace UI
             services.AddSingleton<MachineStatusViewModel>();
             services.AddSingleton<IOManagerViewModel>();
             services.AddSingleton<LogManagerViewModel>();
+            services.AddSingleton<DocumentViewModel>();
 
             // 初始化轴
             string ip = "127.0.0.1";
