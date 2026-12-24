@@ -106,7 +106,7 @@
                 <Border BorderThickness="1"
                         CornerRadius="3"
                         BorderBrush="#707070">
-                    <ContentControl Content="{Binding CurrentViewModel}" Margin="1"/>
+                    <ContentControl Content="{Binding CurrentViewModel}"/>
                 </Border>
             </Grid>
         </Grid>

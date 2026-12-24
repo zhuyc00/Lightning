@@ -37,6 +37,7 @@
     <None Remove="Resources\Redo.png" />
     <None Remove="Resources\saveAsFill.png" />
     <None Remove="Resources\saveFill.png" />
+    <None Remove="Resources\select.png" />
     <None Remove="Resources\Split.png" />
     <None Remove="Resources\stop.png" />
     <None Remove="Resources\toolArc.png" />
@@ -49,6 +50,12 @@
     <None Remove="Resources\ZoomIn.png" />
     <None Remove="Resources\ZoomOut.png" />
     <None Remove="Resources\zoomPage.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\adaption.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
   <ItemGroup>
@@ -66,9 +73,6 @@
 
   <ItemGroup>
     <Resource Include="Resources\A.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Resources\adaption.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\BlowL.png">
@@ -177,7 +181,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\ZoomIn.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\ZoomOut.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

@@ -86,196 +86,203 @@
             <Setter Property="BorderThickness" Value="1"/>
         </Style>
     </UserControl.Resources>
-
-    <Grid>
-        <Grid.RowDefinitions>
+    <Border BorderBrush="#a0a0a0"
+            BorderThickness="1,0,0,0"
+            SnapsToDevicePixels="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <!-- 标题栏 -->
+                <RowDefinition Height="26"/>
+                <!-- 顶部工具栏 -->
+                <RowDefinition Height="Auto"/>
+                <!-- 主区域 -->
+                <RowDefinition Height="*"/>
+                <!-- 状态栏 -->
+                <RowDefinition Height="22"/>
+            </Grid.RowDefinitions>
+            <Border BorderBrush="Black"
+            BorderThickness="220,0,0,0"
+            SnapsToDevicePixels="True" Width="200">
+            </Border>
             <!-- 标题栏 -->
-            <RowDefinition Height="26"/>
-            <!-- 顶部工具栏 -->
-            <RowDefinition Height="40"/>
-            <!-- 主区域 -->
-            <RowDefinition Height="*"/>
-            <!-- 状态栏 -->
-            <RowDefinition Height="22"/>
-        </Grid.RowDefinitions>
-
-        <!-- 标题栏 -->
-        <Border Grid.Row="0" Background="#f0f0f0" BorderBrush="#DDDDDD" BorderThickness="0,0,0,1">
-            <DockPanel LastChildFill="False">
-                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
-                    <Border Width="14" Height="14" Background="Yellow" BorderBrush="#888" BorderThickness="1" Margin="0,0,6,0"/>
-                    <TextBlock Text="Default" VerticalAlignment="Center" FontSize="12"/>
-                </StackPanel>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="✕" Width="28" Height="24" Background="Transparent" BorderThickness="0" Focusable="False"/>
-                </StackPanel>
-            </DockPanel>
-        </Border>
-
-        <!-- 顶部横向工具栏 -->
-        <Border Grid.Row="1" Background="#F7F7F7" BorderBrush="#DDDDDD" BorderThickness="0,0,0,1">
-            <DockPanel LastChildFill="False">
-                <!-- 左侧：工具图标组 -->
-                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0">
-                    <!-- 选择 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="选择" Width="40">
-                        <Image Source="/Resources/Cursor.png"/>
-                    </Button>
-                    <!-- 平移 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="平移" Width="40">
-                        <Image Source="/Resources/Hand.png"/>
-                    </Button>
-                    <!-- 适应窗口 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="适应窗口" Width="40">
-                        <Image Source="/Resources/zoomPage.png"/>
-                    </Button>
-                    <!-- 窗口放大 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="窗口放大" Width="40">
-                        <Image Source="/Resources/ZoomIn.png"/>
-                    </Button>
-                    <!-- 窗口缩小 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="窗口缩小" Width="40">
-                        <Image Source="/Resources/ZoomOut.png"/>
-                    </Button>
-                    <!-- 撤销 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="撤销" Width="40">
-                        <Image Source="/Resources/Undo.png"/>
-                    </Button>
-                    <!-- 重做 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="重做" Width="40">
-                        <Image Source="/Resources/Redo.png"/>
-                    </Button>
-                    <!-- 锁定图元 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="锁定图元" Width="40">
-                        <Image Source="/Resources/Lock.png"/>
-                    </Button>
-                    <!-- 解锁图元 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="解锁图元" Width="40">
-                        <Image Source="/Resources/UnLock.png"/>
-                    </Button>
-                    <!-- 图层 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="图层" Width="40">
-                        <Image Source="/Resources/Layers.png"/>
-                    </Button>
-                    <!-- 分图阵列 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="分图阵列" Width="40">
-                        <Image Source="/Resources/editCopy.png"/>
-                    </Button>
-                    <!-- 快速选择/删除 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="快速选择/删除" Width="40">
-                        <Image Source="/Resources/select.png"/>
-                    </Button>
-                    <!-- 图元阵列 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="图元阵列" Width="40">
-                        <Image Source="/Resources/editArray.png"/>
-                    </Button>
-                    <!-- 图形变换 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="图形变换" Width="40">
-                        <Image Source="/Resources/editTransform.png"/>
-                    </Button>
-                    <!-- 起点交换 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="起点交换" Width="40">
-                        <Image Source="/Resources/InvertSelection.png"/>
-                    </Button>
-                    <!-- 图层X镜像 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="图层X镜像" Width="40">
-                        <Image Source="/Resources/editMirX.png"/>
-                    </Button>
-                    <!-- 图层Y镜像 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="图层Y镜像" Width="40">
-                        <Image Source="/Resources/editMirY.png"/>
-                    </Button>
-                    <!-- 图层移动 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="图层移动" Width="40">
-                        <Image Source="/Resources/adaption.png"/>
-                    </Button>
-                </StackPanel>
-            </DockPanel>
-        </Border>
-
-        <!-- 主区域（左侧工具栏 + 2x2 视口） -->
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="35"/>
-                <!-- 左侧工具栏 -->
-                <ColumnDefinition Width="*"/>
-                <!-- 右侧视口区 -->
-            </Grid.ColumnDefinitions>
-
-            <!-- 左侧竖向工具栏 -->
-            <Border Grid.Column="0" Background="#F7F7F7" BorderBrush="#DDDDDD" BorderThickness="0,0,1,0">
-                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0,6,0,0">
-                    <!-- 画线 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="画线" Height="35">
-                        <Image Source="/Resources/toolLine.png"/>
-                    </Button>
-                    <!-- 画弧 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="画弧" Height="35">
-                        <Image Source="/Resources/toolArc.png"/>
-                    </Button>
-                    <!-- 画圆 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="画圆" Height="35">
-                        <Image Source="/Resources/toolCricle.png"/>
-                    </Button>
-                    <!-- 画矩形 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="画矩形" Height="35">
-                        <Image Source="/Resources/toolRect.png"/>
-                    </Button>
-                    <!-- 文字 -->
-                    <Button Style="{StaticResource LeftToolButton}" ToolTip="文字" Height="35">
-                        <Image Source="/Resources/A.png"/>
-                    </Button>
-                    <!-- 分区 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="分区" Height="35">
-                        <Image Source="/Resources/split.png"/>
-                    </Button>
-                    <!-- 填充预览 -->
-                    <Button Style="{StaticResource ToolIconButton}" ToolTip="填充预览" Height="35">
-                        <Image Source="/Resources/Fill.png"/>
-                    </Button>
-                </StackPanel>
+            <Border Grid.Row="0" Background="#f0f0f0" BorderBrush="#DDDDDD" BorderThickness="0,0,0,1">
+                <DockPanel LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                        <Border Width="14" Height="14" Background="Yellow" BorderBrush="#888" BorderThickness="1" Margin="0,0,6,0"/>
+                        <TextBlock Text="Default" VerticalAlignment="Center" FontSize="12"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="✕" Width="25" Height="25" Background="Transparent" BorderThickness="0" Focusable="False"/>
+                    </StackPanel>
+                </DockPanel>
             </Border>
 
-            <!-- 视口区域 -->
-            <Grid Grid.Column="1" Background="#7E7E7E">
+            <!-- 顶部横向工具栏 -->
+            <Border Grid.Row="1" Background="#F7F7F7" BorderBrush="#DDDDDD" BorderThickness="0,0,0,1">
+                <DockPanel LastChildFill="False">
+                    <!-- 左侧：工具图标组 -->
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- 选择 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="选择" Height="35" Width="35">
+                            <Image Source="/Resources/Cursor.png"/>
+                        </Button>
+                        <!-- 平移 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="平移" Height="35" Width="35">
+                            <Image Source="/Resources/Hand.png"/>
+                        </Button>
+                        <!-- 适应窗口 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="适应窗口" Height="35" Width="35">
+                            <Image Source="/Resources/zoomPage.png"/>
+                        </Button>
+                        <!-- 窗口放大 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="窗口放大" Height="35" Width="35">
+                            <Image Source="/Resources/ZoomIn.png"/>
+                        </Button>
+                        <!-- 窗口缩小 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="窗口缩小" Height="35" Width="35">
+                            <Image Source="/Resources/ZoomOut.png"/>
+                        </Button>
+                        <!-- 撤销 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="撤销" Height="35" Width="35">
+                            <Image Source="/Resources/Undo.png"/>
+                        </Button>
+                        <!-- 重做 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="重做" Height="35" Width="35">
+                            <Image Source="/Resources/Redo.png"/>
+                        </Button>
+                        <!-- 锁定图元 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="锁定图元" Height="35" Width="35">
+                            <Image Source="/Resources/Lock.png"/>
+                        </Button>
+                        <!-- 解锁图元 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="解锁图元" Height="35" Width="35">
+                            <Image Source="/Resources/UnLock.png"/>
+                        </Button>
+                        <!-- 图层 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="图层" Height="35" Width="35">
+                            <Image Source="/Resources/Layers.png"/>
+                        </Button>
+                        <!-- 分图阵列 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="分图阵列" Height="35" Width="35">
+                            <Image Source="/Resources/editCopy.png"/>
+                        </Button>
+                        <!-- 快速选择/删除 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="快速选择/删除" Height="35" Width="35">
+                            <Image Source="/Resources/select.png"/>
+                        </Button>
+                        <!-- 图元阵列 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="图元阵列" Height="35" Width="35">
+                            <Image Source="/Resources/editArray.png"/>
+                        </Button>
+                        <!-- 图形变换 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="图形变换" Height="35" Width="35">
+                            <Image Source="/Resources/editTransform.png"/>
+                        </Button>
+                        <!-- 起点交换 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="起点交换" Height="35" Width="35">
+                            <Image Source="/Resources/InvertSelection.png"/>
+                        </Button>
+                        <!-- 图层X镜像 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="图层X镜像" Height="35" Width="35">
+                            <Image Source="/Resources/editMirX.png"/>
+                        </Button>
+                        <!-- 图层Y镜像 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="图层Y镜像" Height="35" Width="35">
+                            <Image Source="/Resources/editMirY.png"/>
+                        </Button>
+                        <!-- 图层移动 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="图层移动" Height="35" Width="35">
+                            <Image Source="/Resources/adaption.png"/>
+                        </Button>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- 主区域（左侧工具栏 + 2x2 视口） -->
+            <Grid Grid.Row="2">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="65*"/>
-                    <!-- 左列较宽 -->
-                    <ColumnDefinition Width="35*"/>
-                    <!-- 右列较窄 -->
+                    <ColumnDefinition Width="Auto"/>
+                    <!-- 左侧工具栏 -->
+                    <ColumnDefinition Width="*"/>
+                    <!-- 右侧视口区 -->
                 </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="55*"/>
-                    <!-- 上行较高 -->
-                    <RowDefinition Height="45*"/>
-                    <!-- 下行较低 -->
-                </Grid.RowDefinitions>
 
-                <!-- 左上视口 -->
-                <Border Grid.Row="0" Grid.Column="0" Background="#7E7E7E"
-                        BorderBrush="#EAEAEA" BorderThickness="0,0,1,1"/>
+                <!-- 左侧竖向工具栏 -->
+                <Border Grid.Column="0" Background="#F7F7F7" BorderBrush="#DDDDDD" BorderThickness="0,0,1,0">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                        <!-- 画线 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画线" Height="35" Width="35">
+                            <Image Source="/Resources/toolLine.png"/>
+                        </Button>
+                        <!-- 画弧 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画弧" Height="35" Width="35">
+                            <Image Source="/Resources/toolArc.png"/>
+                        </Button>
+                        <!-- 画圆 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画圆" Height="35" Width="35">
+                            <Image Source="/Resources/toolCricle.png"/>
+                        </Button>
+                        <!-- 画矩形 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画矩形" Height="35" Width="35">
+                            <Image Source="/Resources/toolRect.png"/>
+                        </Button>
+                        <!-- 文字 -->
+                        <Button Style="{StaticResource LeftToolButton}" ToolTip="文字" Height="35" Width="35">
+                            <Image Source="/Resources/A.png"/>
+                        </Button>
+                        <!-- 分区 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="分区" Height="35" Width="35">
+                            <Image Source="/Resources/split.png"/>
+                        </Button>
+                        <!-- 填充预览 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="填充预览" Height="35" Width="35">
+                            <Image Source="/Resources/Fill.png"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
 
-                <!-- 右上视口（颜色稍浅） -->
-                <Border Grid.Row="0" Grid.Column="1" Background="#959595"
-                        BorderBrush="#EAEAEA" BorderThickness="0,0,0,1"/>
+                <!-- 视口区域 -->
+                <Grid Grid.Column="1" Background="#7E7E7E">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="65*"/>
+                        <!-- 左列较宽 -->
+                        <ColumnDefinition Width="35*"/>
+                        <!-- 右列较窄 -->
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="55*"/>
+                        <!-- 上行较高 -->
+                        <RowDefinition Height="45*"/>
+                        <!-- 下行较低 -->
+                    </Grid.RowDefinitions>
 
-                <!-- 左下视口 -->
-                <Border Grid.Row="1" Grid.Column="0" Background="#7B7B7B"
-                        BorderBrush="#EAEAEA" BorderThickness="0,0,1,0"/>
+                    <!-- 左上视口 -->
+                    <Border Grid.Row="0" Grid.Column="0" Background="#7E7E7E"
+                    BorderBrush="#EAEAEA" BorderThickness="0,0,1,1"/>
 
-                <!-- 右下视口 -->
-                <Border Grid.Row="1" Grid.Column="1" Background="#787878"/>
+                    <!-- 右上视口（颜色稍浅） -->
+                    <Border Grid.Row="0" Grid.Column="1" Background="#959595"
+                    BorderBrush="#EAEAEA" BorderThickness="0,0,0,1"/>
 
-                <!-- 如需可拖动分隔，可把上面的 Border 换成 GridSplitter（可选） -->
+                    <!-- 左下视口 -->
+                    <Border Grid.Row="1" Grid.Column="0" Background="#7B7B7B"
+                    BorderBrush="#EAEAEA" BorderThickness="0,0,1,0"/>
+
+                    <!-- 右下视口 -->
+                    <Border Grid.Row="1" Grid.Column="1" Background="#787878"/>
+
+                    <!-- 如需可拖动分隔，可把上面的 Border 换成 GridSplitter（可选） -->
+                </Grid>
             </Grid>
-        </Grid>
 
-        <!-- 底部状态栏 -->
-        <Border Grid.Row="3" Background="#F7F7F7" BorderBrush="#DDDDDD" BorderThickness="0,1,0,0">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
-                <TextBlock Text="坐标: X -0.043  Y 0.027" VerticalAlignment="Center" Foreground="#333"/>
-                <TextBlock Text="|||" Margin="8,0,0,0" Foreground="#AAA" VerticalAlignment="Center"/>
-            </StackPanel>
-        </Border>
-    </Grid>
+            <!-- 底部状态栏 -->
+            <Border Grid.Row="3" Background="#F7F7F7" BorderBrush="#DDDDDD" BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                    <TextBlock Text="坐标: X -0.043  Y 0.027" VerticalAlignment="Center" Foreground="#333"/>
+                    <TextBlock Text="|||" Margin="8,0,0,0" Foreground="#AAA" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+    
 </UserControl>
