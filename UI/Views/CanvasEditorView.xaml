@@ -243,35 +243,7 @@
 
                 <!-- 视口区域 -->
                 <Grid Grid.Column="1" Background="#7E7E7E">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="65*"/>
-                        <!-- 左列较宽 -->
-                        <ColumnDefinition Width="35*"/>
-                        <!-- 右列较窄 -->
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="55*"/>
-                        <!-- 上行较高 -->
-                        <RowDefinition Height="45*"/>
-                        <!-- 下行较低 -->
-                    </Grid.RowDefinitions>
-
-                    <!-- 左上视口 -->
-                    <Border Grid.Row="0" Grid.Column="0" Background="#7E7E7E"
-                    BorderBrush="#EAEAEA" BorderThickness="0,0,1,1"/>
-
-                    <!-- 右上视口（颜色稍浅） -->
-                    <Border Grid.Row="0" Grid.Column="1" Background="#959595"
-                    BorderBrush="#EAEAEA" BorderThickness="0,0,0,1"/>
-
-                    <!-- 左下视口 -->
-                    <Border Grid.Row="1" Grid.Column="0" Background="#7B7B7B"
-                    BorderBrush="#EAEAEA" BorderThickness="0,0,1,0"/>
-
-                    <!-- 右下视口 -->
-                    <Border Grid.Row="1" Grid.Column="1" Background="#787878"/>
-
-                    <!-- 如需可拖动分隔，可把上面的 Border 换成 GridSplitter（可选） -->
+                    
                 </Grid>
             </Grid>
 
