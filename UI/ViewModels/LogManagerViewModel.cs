@@ -52,14 +52,5 @@ namespace UI.ViewModels
         {
             LogsData = await logQueryService.Query(StartDate, endDate);
         }
-
-        /// <summary>
-        /// 查找日志
-        /// </summary>
-        [RelayCommand]
-        private void SearchLogs()
-        {
-
-        }
     }
 }

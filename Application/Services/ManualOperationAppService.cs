@@ -1,9 +1,12 @@
 ﻿using Application.Interfaces;
+using Application.Messages;
 using Common.Logging;
+using CommunityToolkit.Mvvm.Messaging;
 using Domain.Interfaces;
 using Domain.Models.Motion;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,10 +18,13 @@ namespace Application.Services
         private readonly IMotionService motionService;
 
         private readonly ILoggerManager log;
-        public ManualOperationAppService(IMotionService _motionService, ILoggerManager _log)
+
+        private IMessenger messenger;
+        public ManualOperationAppService(IMotionService _motionService, ILoggerManager _log, IMessenger _messenger)
         {
             motionService = _motionService;
             log = _log;
+            messenger = _messenger;
         }
 
         public bool JogMove(AxisId axisID, int direction)
@@ -33,10 +39,14 @@ namespace Application.Services
             if(result == true)
             {
                 log.Info($"轴{axisID}相对运动执行成功");
+                string message = DateTime.Now + $"轴{axisID}相对运动执行成功\n";
+                messenger.Send(new OperationLogMessage(message));
             }
             else
             {
                 log.Info($"轴{axisID}相对运动执行失败");
+                string message = DateTime.Now + $"轴{axisID}相对运动执行失败\n";
+                messenger.Send(new OperationLogMessage(message));
             }
 
             return result;

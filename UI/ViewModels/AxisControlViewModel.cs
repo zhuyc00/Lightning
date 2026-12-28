@@ -17,7 +17,7 @@ namespace UI.ViewModels
 
         private readonly IManualOperationAppService manualOperationAppService;
 
-        private readonly ILoggerManager loggerManager;
+        private readonly ILoggerManager log;
 
         [ObservableProperty]
         private double relativeDistance;
@@ -42,7 +42,7 @@ namespace UI.ViewModels
         public AxisControlViewModel(IManualOperationAppService _manualOperationAppService, ILoggerManager _loggerManager):this()
         {
             manualOperationAppService = _manualOperationAppService;
-            loggerManager = _loggerManager;
+            log = _loggerManager;
         }
 
         #region X轴
@@ -137,12 +137,14 @@ namespace UI.ViewModels
             {
                 if (manualOperationAppService.RelMove(AxisId.Y, relativeDistance) == false)
                 {
-                    MessageBox.Show("Y轴运动失败!");
+                    MessageBox.Show("Y轴相对运动失败!");
+                    log.Info("Y轴相对运动失败!");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Y轴运动出现异常!");
+                MessageBox.Show("Y轴相对运动出现异常!");
+                log.Info("Y轴相对运动出现异常!");
             }
         }
 
@@ -156,12 +158,14 @@ namespace UI.ViewModels
             {
                 if (manualOperationAppService.JogMove(AxisId.Y, 1) == false)
                 {
-                    MessageBox.Show("Y轴运动失败!");
+                    MessageBox.Show("Y轴Jog运动失败!");
+                    log.Info("Y轴Jog运动失败!");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Y轴运动出现异常!");
+                MessageBox.Show("Y轴Jog运动出现异常!");
+                log.Info("Y轴Jog运动出现异常!");
             }
         }
 

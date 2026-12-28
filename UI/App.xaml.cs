@@ -53,6 +53,7 @@ namespace UI
             services.AddSingleton<IOManagerViewModel>();
             services.AddSingleton<LogManagerViewModel>();
             services.AddSingleton<DocumentViewModel>();
+            services.AddSingleton<LogConsoleViewModel>();
 
             // 初始化轴
             string ip = "127.0.0.1";
@@ -80,7 +81,6 @@ namespace UI
             services.AddSingleton<IIoLookupService, IoLookupService>();
             services.AddSingleton<IIoManagerAppService, IoManagerAppService>();
             services.AddSingleton<ILoggerManager, NLogLoggerManager>();
-
             
             services.AddSingleton<ILogQueryService, LogQueryService>();
 

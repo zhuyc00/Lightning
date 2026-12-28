@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Application.Messages
 {
-    public class RefreshDeviceStateMessage
+    public record RefreshDeviceStateMessage
     {
 
     }
