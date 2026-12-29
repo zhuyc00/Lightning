@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:UI.Views"
+             xmlns:enums="clr-namespace:UI.Enums"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
@@ -211,19 +212,23 @@
                 <Border Grid.Column="0" Background="#F7F7F7" BorderBrush="#DDDDDD" BorderThickness="0,0,1,0">
                     <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
                         <!-- 画线 -->
-                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画线" Height="35" Width="35">
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画线" Height="35" Width="35" Command="{Binding SetToolCommand}"
+                                CommandParameter="{x:Static enums:CanvasTool.Line}">
                             <Image Source="/Resources/toolLine.png"/>
                         </Button>
                         <!-- 画弧 -->
-                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画弧" Height="35" Width="35">
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画弧" Height="35" Width="35" Command="{Binding SetToolCommand}"
+                                CommandParameter="{x:Static enums:CanvasTool.Arc}">
                             <Image Source="/Resources/toolArc.png"/>
                         </Button>
                         <!-- 画圆 -->
-                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画圆" Height="35" Width="35">
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画圆" Height="35" Width="35" Command="{Binding SetToolCommand}"
+                               CommandParameter="{x:Static enums:CanvasTool.Circle}" >
                             <Image Source="/Resources/toolCricle.png"/>
                         </Button>
                         <!-- 画矩形 -->
-                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画矩形" Height="35" Width="35">
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="画矩形" Height="35" Width="35"  Command="{Binding SetToolCommand}"
+                                CommandParameter="{x:Static enums:CanvasTool.Rectangle}">
                             <Image Source="/Resources/toolRect.png"/>
                         </Button>
                         <!-- 文字 -->

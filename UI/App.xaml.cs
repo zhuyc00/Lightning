@@ -55,6 +55,8 @@ namespace UI
             services.AddSingleton<DocumentViewModel>();
             services.AddSingleton<LogConsoleViewModel>();
 
+            services.AddTransient<CanvasEditorViewModel>();
+
             // 初始化轴
             string ip = "127.0.0.1";
             string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Configs", "SystemFile", "AxisParameter.ini");

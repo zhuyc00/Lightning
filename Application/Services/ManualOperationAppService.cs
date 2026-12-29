@@ -39,13 +39,13 @@ namespace Application.Services
             if(result == true)
             {
                 log.Info($"轴{axisID}相对运动执行成功");
-                string message = DateTime.Now + $" 轴{axisID}相对运动执行成功\n";
+                string message = DateTime.Now + $" 轴{axisID}相对运动\n";
                 messenger.Send(new OperationLogMessage(message));
             }
             else
             {
                 log.Info($"轴{axisID}相对运动执行失败");
-                string message = DateTime.Now + $"轴{axisID}相对运动执行失败\n";
+                string message = DateTime.Now + $"轴{axisID}相对运动失败\n";
                 messenger.Send(new OperationLogMessage(message));
             }
 
