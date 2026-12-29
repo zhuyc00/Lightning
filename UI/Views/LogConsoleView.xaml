@@ -8,12 +8,15 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid Background="#f0f0f0">
         <TextBox Text="{Binding LogsData}"
-                   IsReadOnly="True"
-                   AcceptsReturn="True"       
-                   BorderThickness="0"
-                   TextWrapping="Wrap"
-                   VerticalScrollBarVisibility="Auto"
-                   HorizontalScrollBarVisibility="Disabled"
-                   local:TextBoxAutoScroll.AutoScroll="True"/>
+                 IsReadOnly="True"
+                 AcceptsReturn="True"       
+                 BorderThickness="0"
+                 Padding="6,0,0,0"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Disabled"
+                 local:TextBoxAutoScroll.AutoScroll="True"
+                 FontFamily="KaiTi"
+                 FontSize="13.25pt"/>
     </Grid>
 </UserControl>
