@@ -228,7 +228,7 @@
                         </Button>
                         <!-- 画矩形 -->
                         <Button Style="{StaticResource ToolIconButton}" ToolTip="画矩形" Height="35" Width="35"  Command="{Binding SetToolCommand}"
-                                CommandParameter="{x:Static enums:CanvasTool.Rectangle}">
+                                CommandParameter="{x:Static enums:CanvasTool.Rect}">
                             <Image Source="/Resources/toolRect.png"/>
                         </Button>
                         <!-- 文字 -->
@@ -247,9 +247,9 @@
                 </Border>
 
                 <!-- 视口区域 -->
-                <Grid Grid.Column="1" Background="#7E7E7E">
+                <local:DrawingCanvas Grid.Column="1" Background="#7E7E7E">
                     
-                </Grid>
+                </local:DrawingCanvas>
             </Grid>
 
             <!-- 底部状态栏 -->

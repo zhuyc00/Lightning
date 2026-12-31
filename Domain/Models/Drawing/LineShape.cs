@@ -21,6 +21,12 @@ namespace Domain.Models.Drawing
         /// </summary>
         public PointF End;
 
+        public LineShape(PointF start, PointF end)
+        {
+            Start = start;
+            End = end;
+        }
+
         public override Rect GetBounds()
         {
             var x = Math.Min(Start.X, End.X);

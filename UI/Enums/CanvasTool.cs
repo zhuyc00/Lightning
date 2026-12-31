@@ -31,6 +31,6 @@ namespace UI.Enums
         /// <summary>
         /// 矩形
         /// </summary>
-        Rectangle,
+        Rect,
     }
 }

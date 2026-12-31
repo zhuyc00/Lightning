@@ -26,6 +26,5 @@ namespace UI.ViewModels
             currentTool = canvasTool;
         }
 
-
     }
 }
